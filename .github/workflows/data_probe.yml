@@ -1,7 +1,7 @@
-name: data-probe2
+name: data-probe3
 on:
   push:
-    branches: [probe2]
+    branches: [probe3]
 permissions:
   contents: write
 jobs:
@@ -12,20 +12,29 @@ jobs:
       - name: Probe candidate N-CMAPSS URLs
         run: |
           mkdir -p ci_results
-          U="https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip"
           {
             date -u
-            echo "== GET range on S3 zip"
-            curl -sS -m 60 -r 0-99 -D - -A "Mozilla/5.0" "$U" -o /tmp/head.bin | head -15
-            head -c 300 /tmp/head.bin | strings | head -8
-            echo "== NASA page links mentioning turbofan / s3"
-            curl -sSL -m 60 -A "Mozilla/5.0" "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/" -o /tmp/page.html
-            grep -oE 'https?://[^"'"'"' ]+(zip|rar|7z|h5)' /tmp/page.html | sort -u | head -40
-            echo "== PHM society 2021 challenge page"
-            curl -sSL -m 60 -A "Mozilla/5.0" "https://data.phmsociety.org/2021-phm-conference-data-challenge/" -o /tmp/phm.html; wc -c /tmp/phm.html
-            grep -oE 'https?://[^"'"'"' ]+(zip|rar|7z|h5|drive|dropbox|figshare|zenodo)[^"'"'"' ]*' /tmp/phm.html | sort -u | head -30
-            echo "== other hosts"
-            for h in "https://www.research-collection.ethz.ch/" "https://zenodo.org/" "https://data.phmsociety.org/"; do echo "$h"; curl -sIL -m 40 -A "Mozilla/5.0" "$h" | grep -iE "^HTTP" | tail -1; done
+            echo "== HuggingFace datasets search"
+            for q in ncmapss n-cmapss "run-to-failure turbofan" cmapss; do
+              echo "-- $q"; curl -sS -m 40 "https://huggingface.co/api/datasets?search=${q// /+}&limit=15" | python3 -c "
+import sys,json
+try:
+    for d in json.load(sys.stdin): print(d['id'], d.get('downloads'), d.get('lastModified','')[:10])
+except Exception as e: print('ERR', e)"
+            done
+            echo "== catalog.data.gov search"
+            curl -sS -m 40 "https://catalog.data.gov/api/3/action/package_search?q=N-CMAPSS&rows=8" | python3 -c "
+import sys,json
+try:
+    d=json.load(sys.stdin)
+    for r in d['result']['results']:
+        print(r['title'], '|', [x.get('url') for x in r.get('resources',[])][:4])
+except Exception as e: print('ERR', e)"
+            echo "== NASA #17 neighbours: check #6 and #17 HEAD"
+            for u in "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip" "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip" "https://phm-datasets.s3.amazonaws.com/NASA/17.%20Turbofan%20Engine%20Degradation%20Simulation%20Data%20Set%202.zip"; do echo "$u"; curl -sIL -m 40 "$u" | grep -iE "^HTTP|content-length" | head -3; done
+            echo "== github code search is unauth; skip"
+            echo "== ETH search"
+            curl -sS -m 40 "https://www.research-collection.ethz.ch/server/api/discover/search/objects?query=N-CMAPSS&size=5" | head -c 600
           } > ci_results/probe.txt 2>&1
           cat ci_results/probe.txt
       - name: Commit results
