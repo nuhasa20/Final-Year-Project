@@ -1,7 +1,7 @@
-name: data-probe
+name: data-probe2
 on:
   push:
-    branches: [probe-data]
+    branches: [probe2]
 permissions:
   contents: write
 jobs:
@@ -12,16 +12,20 @@ jobs:
       - name: Probe candidate N-CMAPSS URLs
         run: |
           mkdir -p ci_results
+          U="https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip"
           {
             date -u
-            df -h / | tail -1
-            for u in \
-              "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip" \
-              "https://data.nasa.gov/docs/legacy/CMAPSSData.zip" \
-              "https://ti.arc.nasa.gov/c/ac/"; do
-              echo "== $u"
-              curl -sIL -m 60 "$u" | grep -iE "^HTTP|content-length|content-type|location" | head -8
-            done
+            echo "== GET range on S3 zip"
+            curl -sS -m 60 -r 0-99 -D - -A "Mozilla/5.0" "$U" -o /tmp/head.bin | head -15
+            head -c 300 /tmp/head.bin | strings | head -8
+            echo "== NASA page links mentioning turbofan / s3"
+            curl -sSL -m 60 -A "Mozilla/5.0" "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/" -o /tmp/page.html
+            grep -oE 'https?://[^"'"'"' ]+(zip|rar|7z|h5)' /tmp/page.html | sort -u | head -40
+            echo "== PHM society 2021 challenge page"
+            curl -sSL -m 60 -A "Mozilla/5.0" "https://data.phmsociety.org/2021-phm-conference-data-challenge/" -o /tmp/phm.html; wc -c /tmp/phm.html
+            grep -oE 'https?://[^"'"'"' ]+(zip|rar|7z|h5|drive|dropbox|figshare|zenodo)[^"'"'"' ]*' /tmp/phm.html | sort -u | head -30
+            echo "== other hosts"
+            for h in "https://www.research-collection.ethz.ch/" "https://zenodo.org/" "https://data.phmsociety.org/"; do echo "$h"; curl -sIL -m 40 -A "Mozilla/5.0" "$h" | grep -iE "^HTTP" | tail -1; done
           } > ci_results/probe.txt 2>&1
           cat ci_results/probe.txt
       - name: Commit results
