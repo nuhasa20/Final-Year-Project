@@ -1,7 +1,7 @@
-name: data-probe4
+name: data-probe5
 on:
   push:
-    branches: [probe4]
+    branches: [probe5]
 permissions:
   contents: write
 jobs:
