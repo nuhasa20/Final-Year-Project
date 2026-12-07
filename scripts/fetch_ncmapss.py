@@ -40,11 +40,24 @@ def from_gdrive():
     subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'gdown'], check=True)
     import gdown
     files = gdown.download_folder(id=FOLDER, skip_download=True, quiet=True, use_cookies=False)
-    note('gdrive-list', [f.path for f in files][:30])
-    hit = [f for f in files if f.path.endswith(H5)]
+    cand = [f for f in files if any(k in f.path.lower() for k in ('n-cmapss', '17.', 'data set 2', 'data set-2'))]
+    note('gdrive-candidates', [f.path for f in cand])
+    hit = [f for f in cand if f.path.endswith(H5)] or [f for f in cand if f.path.lower().endswith('.zip')]
     if not hit:
         return False
-    gdown.download(id=hit[0].id, output=str(OUT / H5), quiet=True)
+    dest = OUT / Path(hit[0].path).name
+    gdown.download(id=hit[0].id, output=str(dest), quiet=True)
+    note('gdrive-download', f'{dest} size={dest.stat().st_size if dest.exists() else None}')
+    if dest.suffix == '.zip' and zipfile.is_zipfile(dest):
+        z = zipfile.ZipFile(dest)
+        names = [n for n in z.namelist() if n.endswith(H5)]
+        note('zip', f'{len(z.namelist())} files; match={names}')
+        if not names:
+            return False
+        with z.open(names[0]) as src, open(OUT / H5, 'wb') as dst:
+            while chunk := src.read(1 << 24):
+                dst.write(chunk)
+        dest.unlink()
     return (OUT / H5).exists() and (OUT / H5).stat().st_size > 1e6
 
 
