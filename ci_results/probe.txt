@@ -1,0 +1,35 @@
+Mon Dec  7 20:19:56 UTC 2026
+== GET range on S3 zip
+HTTP/1.1 403 Forbidden
+x-amz-request-id: N306GP5TPV638GCP
+x-amz-id-2: +flku7fsb0MZoBOY1BI+QWPAq9/9hNQtTVeoWytJV0dZUbQtRPz6srHMtd+rb/ngOlyBZJNp8U3scgAcuXVetvCKSc89cUJ9
+Date: Mon, 07 Dec 2026 20:19:56 GMT
+Content-Type: application/xml
+Server: AmazonS3
+Transfer-Encoding: chunked
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>N306GP5TPV638GCP</RequestId><HostId>+flku7fsb0MZoBOY1BI+QWPAq9/9hNQtTVeoWytJV0dZUbQtRPz6srHMtd+rb/ngOlyBZJNp8U3scgAcuXVetvCKSc89cUJ9</HostId></Error>
+== NASA page links mentioning turbofan / s3
+https://phm-datasets.s3.amazonaws.com/NASA/1.+Algae+Raceway.zip
+https://phm-datasets.s3.amazonaws.com/NASA/10.+FEMTO+Bearing.zip
+https://phm-datasets.s3.amazonaws.com/NASA/11.+Randomized+Battery+Usage+Data+Set.zip
+https://phm-datasets.s3.amazonaws.com/NASA/12.+Capacitor+Electrical+Stress.zip
+https://phm-datasets.s3.amazonaws.com/NASA/13.+MOSFET+Thermal+Overstress+Aging.zip
+https://phm-datasets.s3.amazonaws.com/NASA/15.+HIRF+Battery+Data+Set.zip
+https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip
+https://phm-datasets.s3.amazonaws.com/NASA/2.+Composites.zip
+https://phm-datasets.s3.amazonaws.com/NASA/3.+Milling.zip
+https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip
+https://phm-datasets.s3.amazonaws.com/NASA/5.+Battery+Data+Set.zip
+https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip
+https://phm-datasets.s3.amazonaws.com/NASA/8.+IGBT+Accelerated+Aging.zip
+== PHM society 2021 challenge page
+5019 /tmp/phm.html
+== other hosts
+https://www.research-collection.ethz.ch/
+HTTP/2 200 
+https://zenodo.org/
+HTTP/1.1 403 Forbidden
+https://data.phmsociety.org/
+HTTP/2 403 
