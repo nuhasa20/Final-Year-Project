@@ -1,0 +1,580 @@
+{
+ "subset": "FD002",
+ "n_test": 259,
+ "point": {
+  "rmse_capped": 14.161270897816937,
+  "mae_capped": 9.759174043607528,
+  "rmse_uncapped": 26.24308091840321,
+  "nasa_capped": 1195.2214797350316,
+  "single_seed_rmse_capped": [
+   14.220206026411438,
+   14.765502903143663,
+   14.854283668969488,
+   14.483798874788443,
+   14.4774392574266
+  ]
+ },
+ "coverage": [
+  {
+   "level": 0.02,
+   "kind": "lower",
+   "target": 0.98,
+   "raw": 0.9845559845559846,
+   "calibrated": 0.9768339768339769
+  },
+  {
+   "level": 0.05,
+   "kind": "lower",
+   "target": 0.95,
+   "raw": 0.972972972972973,
+   "calibrated": 0.9227799227799228
+  },
+  {
+   "level": 0.1,
+   "kind": "lower",
+   "target": 0.9,
+   "raw": 0.9382239382239382,
+   "calibrated": 0.8764478764478765
+  },
+  {
+   "level": 0.2,
+   "kind": "lower",
+   "target": 0.8,
+   "raw": 0.8494208494208494,
+   "calibrated": 0.7876447876447876
+  },
+  {
+   "level": 0.35,
+   "kind": "lower",
+   "target": 0.65,
+   "raw": 0.7065637065637066,
+   "calibrated": 0.640926640926641
+  },
+  {
+   "level": 0.5,
+   "kind": "lower",
+   "target": 0.5,
+   "raw": 0.5752895752895753,
+   "calibrated": 0.4980694980694981
+  },
+  {
+   "level": 0.65,
+   "kind": "upper",
+   "target": 0.65,
+   "raw": 0.5405405405405406,
+   "calibrated": 0.6640926640926641
+  },
+  {
+   "level": 0.8,
+   "kind": "upper",
+   "target": 0.8,
+   "raw": 0.6911196911196911,
+   "calibrated": 0.7876447876447876
+  },
+  {
+   "level": 0.9,
+   "kind": "upper",
+   "target": 0.9,
+   "raw": 0.8494208494208494,
+   "calibrated": 0.8957528957528957
+  },
+  {
+   "level": 0.95,
+   "kind": "upper",
+   "target": 0.95,
+   "raw": 0.9498069498069498,
+   "calibrated": 0.9498069498069498
+  }
+ ],
+ "interval90": {
+  "raw": 0.9227799227799228,
+  "calibrated": 0.8725868725868726,
+  "width_raw": 41.23664474487305,
+  "width_cal": 35.15825653076172
+ },
+ "policies": [
+  {
+   "Cf": 25,
+   "policy": "Median RUL (no safety)",
+   "fail_rate": 0.4247104247104247,
+   "mean_waste": 9.047546333114573,
+   "mean_cost": 15.822719705150854
+  },
+  {
+   "Cf": 25,
+   "policy": "Median minus margin (4)",
+   "fail_rate": 0.277992277992278,
+   "mean_waste": 10.850549651977213,
+   "mean_cost": 14.783987586562699
+  },
+  {
+   "Cf": 25,
+   "policy": "Fixed schedule (124 cycles)",
+   "fail_rate": 0.7760617760617761,
+   "mean_waste": 0.9827586206896551,
+   "mean_cost": 19.62162162162162
+  },
+  {
+   "Cf": 25,
+   "policy": "Conformal lower bound (alpha=0.5)",
+   "fail_rate": 0.5019305019305019,
+   "mean_waste": 8.085403823113257,
+   "mean_cost": 16.57535557212977
+  },
+  {
+   "Cf": 25,
+   "policy": "_tuned_alpha",
+   "alpha": 0.5
+  },
+  {
+   "Cf": 50,
+   "policy": "Median RUL (no safety)",
+   "fail_rate": 0.4247104247104247,
+   "mean_waste": 9.047546333114573,
+   "mean_cost": 26.440480322911473
+  },
+  {
+   "Cf": 50,
+   "policy": "Median minus margin (6)",
+   "fail_rate": 0.22393822393822393,
+   "mean_waste": 11.981891999790324,
+   "mean_cost": 20.49559958284886
+  },
+  {
+   "Cf": 50,
+   "policy": "Fixed schedule (120 cycles)",
+   "fail_rate": 0.7335907335907336,
+   "mean_waste": 4.391304347826087,
+   "mean_cost": 37.84942084942085
+  },
+  {
+   "Cf": 50,
+   "policy": "Conformal lower bound (alpha=0.2)",
+   "fail_rate": 0.21235521235521235,
+   "mean_waste": 15.829405919009565,
+   "mean_cost": 23.08570968138205
+  },
+  {
+   "Cf": 50,
+   "policy": "_tuned_alpha",
+   "alpha": 0.2
+  },
+  {
+   "Cf": 100,
+   "policy": "Median RUL (no safety)",
+   "fail_rate": 0.4247104247104247,
+   "mean_waste": 9.047546333114573,
+   "mean_cost": 47.67600155843271
+  },
+  {
+   "Cf": 100,
+   "policy": "Median minus margin (18)",
+   "fail_rate": 0.08108108108108109,
+   "mean_waste": 19.80393272688409,
+   "mean_cost": 26.306316559839434
+  },
+  {
+   "Cf": 100,
+   "policy": "Fixed schedule (84 cycles)",
+   "fail_rate": 0.528957528957529,
+   "mean_waste": 29.28688524590164,
+   "mean_cost": 66.6911196911197
+  },
+  {
+   "Cf": 100,
+   "policy": "Conformal lower bound (alpha=0.05)",
+   "fail_rate": 0.07722007722007722,
+   "mean_waste": 23.061661478864597,
+   "mean_cost": 29.002845920651115
+  },
+  {
+   "Cf": 100,
+   "policy": "_tuned_alpha",
+   "alpha": 0.05
+  },
+  {
+   "Cf": 200,
+   "policy": "Median RUL (no safety)",
+   "fail_rate": 0.4247104247104247,
+   "mean_waste": 9.047546333114573,
+   "mean_cost": 90.14704402947518
+  },
+  {
+   "Cf": 200,
+   "policy": "Median minus margin (22)",
+   "fail_rate": 0.06177606177606178,
+   "mean_waste": 22.49014976093308,
+   "mean_cost": 33.456009235161154
+  },
+  {
+   "Cf": 200,
+   "policy": "Fixed schedule (0 cycles)",
+   "fail_rate": 0.0,
+   "mean_waste": 73.6911196911197,
+   "mean_cost": 73.6911196911197
+  },
+  {
+   "Cf": 200,
+   "policy": "Conformal lower bound (alpha=0.02)",
+   "fail_rate": 0.023166023166023165,
+   "mean_waste": 27.10808731067793,
+   "mean_cost": 31.11330536525682
+  },
+  {
+   "Cf": 200,
+   "policy": "_tuned_alpha",
+   "alpha": 0.02
+  },
+  {
+   "Cf": 400,
+   "policy": "Median RUL (no safety)",
+   "fail_rate": 0.4247104247104247,
+   "mean_waste": 9.047546333114573,
+   "mean_cost": 175.08912897156011
+  },
+  {
+   "Cf": 400,
+   "policy": "Median minus margin (28)",
+   "fail_rate": 0.05019305019305019,
+   "mean_waste": 26.75526808141693,
+   "mean_cost": 45.48955964489793
+  },
+  {
+   "Cf": 400,
+   "policy": "Fixed schedule (0 cycles)",
+   "fail_rate": 0.0,
+   "mean_waste": 73.6911196911197,
+   "mean_cost": 73.6911196911197
+  },
+  {
+   "Cf": 400,
+   "policy": "Conformal lower bound (alpha=0.02)",
+   "fail_rate": 0.023166023166023165,
+   "mean_waste": 27.10808731067793,
+   "mean_cost": 35.746509998461455
+  },
+  {
+   "Cf": 400,
+   "policy": "_tuned_alpha",
+   "alpha": 0.02
+  }
+ ],
+ "pareto": {
+  "conformal": [
+   {
+    "param": 0.02,
+    "fail": 0.023166023166023165,
+    "waste": 27.10808731067793
+   },
+   {
+    "param": 0.05,
+    "fail": 0.07722007722007722,
+    "waste": 23.061661478864597
+   },
+   {
+    "param": 0.1,
+    "fail": 0.12355212355212356,
+    "waste": 20.51616782658951
+   },
+   {
+    "param": 0.2,
+    "fail": 0.21235521235521235,
+    "waste": 15.829405919009565
+   },
+   {
+    "param": 0.35,
+    "fail": 0.3590733590733591,
+    "waste": 10.650988384901758
+   },
+   {
+    "param": 0.5,
+    "fail": 0.5019305019305019,
+    "waste": 8.085403823113257
+   }
+  ],
+  "margin": [
+   {
+    "param": 0,
+    "fail": 0.4247104247104247,
+    "waste": 9.047546333114573
+   },
+   {
+    "param": 4,
+    "fail": 0.277992277992278,
+    "waste": 10.850549651977213
+   },
+   {
+    "param": 8,
+    "fail": 0.18532818532818532,
+    "waste": 13.237374924935436
+   },
+   {
+    "param": 12,
+    "fail": 0.1274131274131274,
+    "waste": 15.82593085280562
+   },
+   {
+    "param": 16,
+    "fail": 0.09266409266409266,
+    "waste": 18.436131059362534
+   },
+   {
+    "param": 20,
+    "fail": 0.07335907335907337,
+    "waste": 21.211762777964275
+   },
+   {
+    "param": 24,
+    "fail": 0.06177606177606178,
+    "waste": 24.024098918271164
+   },
+   {
+    "param": 28,
+    "fail": 0.05019305019305019,
+    "waste": 26.75526808141693
+   },
+   {
+    "param": 32,
+    "fail": 0.03474903474903475,
+    "waste": 29.271144561767578
+   },
+   {
+    "param": 36,
+    "fail": 0.015444015444015444,
+    "waste": 31.591023254394532
+   },
+   {
+    "param": 40,
+    "fail": 0.015444015444015444,
+    "waste": 34.451527509502334
+   },
+   {
+    "param": 44,
+    "fail": 0.007722007722007722,
+    "waste": 36.97232309482441
+   },
+   {
+    "param": 48,
+    "fail": 0.003861003861003861,
+    "waste": 39.59531611065532
+   },
+   {
+    "param": 52,
+    "fail": 0.003861003861003861,
+    "waste": 42.289165718610896
+   },
+   {
+    "param": 56,
+    "fail": 0.0,
+    "waste": 44.733735839372436
+   },
+   {
+    "param": 60,
+    "fail": 0.0,
+    "waste": 47.290518447699235
+   }
+  ]
+ },
+ "schedule": [
+  {
+   "cap": "no limit",
+   "method": "Ideal (conformal policy, unlimited hangar)",
+   "fail_rate": 0.03474903474903475,
+   "mean_waste": 24.728,
+   "mean_cost": 27.343629343629345,
+   "failures": 9
+  },
+  {
+   "cap": 11,
+   "method": "FCFS (engine-id order)",
+   "fail_rate": 0.3436293436293436,
+   "mean_waste": 47.6,
+   "mean_cost": 65.60617760617761,
+   "failures": 89
+  },
+  {
+   "cap": 11,
+   "method": "Earliest-deadline-first",
+   "fail_rate": 0.15444015444015444,
+   "mean_waste": 21.67579908675799,
+   "mean_cost": 33.77220077220077,
+   "failures": 40
+  },
+  {
+   "cap": 11,
+   "method": "Expected-cost optimisation",
+   "fail_rate": 0.13513513513513514,
+   "mean_waste": 21.897321428571427,
+   "mean_cost": 32.45173745173745,
+   "failures": 35
+  },
+  {
+   "cap": 13,
+   "method": "FCFS (engine-id order)",
+   "fail_rate": 0.28957528957528955,
+   "mean_waste": 51.47282608695652,
+   "mean_cost": 65.52509652509653,
+   "failures": 75
+  },
+  {
+   "cap": 13,
+   "method": "Earliest-deadline-first",
+   "fail_rate": 0.09266409266409266,
+   "mean_waste": 27.740425531914894,
+   "mean_cost": 34.43629343629344,
+   "failures": 24
+  },
+  {
+   "cap": 13,
+   "method": "Expected-cost optimisation",
+   "fail_rate": 0.10810810810810811,
+   "mean_waste": 22.285714285714285,
+   "mean_cost": 30.687258687258687,
+   "failures": 28
+  },
+  {
+   "cap": 17,
+   "method": "FCFS (engine-id order)",
+   "fail_rate": 0.23938223938223938,
+   "mean_waste": 58.20812182741117,
+   "mean_cost": 68.2123552123552,
+   "failures": 62
+  },
+  {
+   "cap": 17,
+   "method": "Earliest-deadline-first",
+   "fail_rate": 0.03474903474903475,
+   "mean_waste": 24.688,
+   "mean_cost": 27.305019305019304,
+   "failures": 9
+  },
+  {
+   "cap": 17,
+   "method": "Expected-cost optimisation",
+   "fail_rate": 0.04633204633204633,
+   "mean_waste": 21.785425101214575,
+   "mean_cost": 25.409266409266408,
+   "failures": 12
+  },
+  {
+   "cap": 25,
+   "method": "FCFS (engine-id order)",
+   "fail_rate": 0.1583011583011583,
+   "mean_waste": 63.15137614678899,
+   "mean_cost": 68.98455598455598,
+   "failures": 41
+  },
+  {
+   "cap": 25,
+   "method": "Earliest-deadline-first",
+   "fail_rate": 0.03474903474903475,
+   "mean_waste": 24.728,
+   "mean_cost": 27.343629343629345,
+   "failures": 9
+  },
+  {
+   "cap": 25,
+   "method": "Expected-cost optimisation",
+   "fail_rate": 0.05405405405405406,
+   "mean_waste": 22.285714285714285,
+   "mean_cost": 26.486486486486488,
+   "failures": 14
+  }
+ ],
+ "schedule_cfg": {
+  "Cf": 100,
+  "step": 5,
+  "alpha": 0.05,
+  "cap": 13,
+  "caps": [
+   11,
+   13,
+   17,
+   25
+  ]
+ },
+ "slots": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60,
+  65,
+  70,
+  75,
+  80,
+  85,
+  90,
+  95,
+  100,
+  105,
+  110,
+  115,
+  120,
+  125
+ ],
+ "hangar_load": [
+  13,
+  13,
+  13,
+  13,
+  13,
+  11,
+  5,
+  10,
+  13,
+  13,
+  8,
+  6,
+  6,
+  13,
+  13,
+  13,
+  13,
+  13,
+  13,
+  13,
+  13,
+  13,
+  5,
+  0,
+  0,
+  0
+ ],
+ "hangar_load_ideal": [
+  20,
+  21,
+  13,
+  8,
+  9,
+  6,
+  7,
+  10,
+  21,
+  7,
+  8,
+  7,
+  11,
+  11,
+  10,
+  19,
+  15,
+  16,
+  20,
+  14,
+  6,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}
