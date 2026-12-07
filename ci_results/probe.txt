@@ -1,0 +1,15 @@
+Mon Dec  7 20:16:43 UTC 2026
+/dev/root       145G   58G   87G  40% /
+== https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip
+HTTP/1.1 403 Forbidden
+Content-Type: application/xml
+== https://data.nasa.gov/docs/legacy/CMAPSSData.zip
+== https://ti.arc.nasa.gov/c/ac/
+HTTP/1.1 302 Found
+Location: https://www.nasa.gov/content/prognostics-center-of-excellence-data-set-repository
+Content-Type: text/html; charset=iso-8859-1
+HTTP/2 301 
+content-type: text/html; charset=utf-8
+location: https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository
+HTTP/2 301 
+content-type: text/html; charset=UTF-8
