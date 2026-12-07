@@ -1,7 +1,7 @@
-name: data-probe3
+name: data-probe4
 on:
   push:
-    branches: [probe3]
+    branches: [probe4]
 permissions:
   contents: write
 jobs:
@@ -9,38 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Probe candidate N-CMAPSS URLs
+      - name: Probe sources
         run: |
           mkdir -p ci_results
-          {
-            date -u
-            echo "== HuggingFace datasets search"
-            for q in ncmapss n-cmapss "run-to-failure turbofan" cmapss; do
-              echo "-- $q"; curl -sS -m 40 "https://huggingface.co/api/datasets?search=${q// /+}&limit=15" | python3 -c "
-import sys,json
-try:
-    for d in json.load(sys.stdin): print(d['id'], d.get('downloads'), d.get('lastModified','')[:10])
-except Exception as e: print('ERR', e)"
-            done
-            echo "== catalog.data.gov search"
-            curl -sS -m 40 "https://catalog.data.gov/api/3/action/package_search?q=N-CMAPSS&rows=8" | python3 -c "
-import sys,json
-try:
-    d=json.load(sys.stdin)
-    for r in d['result']['results']:
-        print(r['title'], '|', [x.get('url') for x in r.get('resources',[])][:4])
-except Exception as e: print('ERR', e)"
-            echo "== NASA #17 neighbours: check #6 and #17 HEAD"
-            for u in "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip" "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip" "https://phm-datasets.s3.amazonaws.com/NASA/17.%20Turbofan%20Engine%20Degradation%20Simulation%20Data%20Set%202.zip"; do echo "$u"; curl -sIL -m 40 "$u" | grep -iE "^HTTP|content-length" | head -3; done
-            echo "== github code search is unauth; skip"
-            echo "== ETH search"
-            curl -sS -m 40 "https://www.research-collection.ethz.ch/server/api/discover/search/objects?query=N-CMAPSS&size=5" | head -c 600
-          } > ci_results/probe.txt 2>&1
-          cat ci_results/probe.txt
+          python3 ci/probe.py
       - name: Commit results
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add ci_results
-          git commit -m "ci: data probe results" || true
+          git commit -m "ci: probe results" || true
           git push || true
