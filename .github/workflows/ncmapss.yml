@@ -33,15 +33,22 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
       - name: Download only the requested file
+        env:
+          URL: ${{ inputs.data_url || 'https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip' }}
+          H5: ${{ inputs.h5_name || 'N-CMAPSS_DS02-006.h5' }}
         run: |
           mkdir -p data/ncmapss
-          df -h .
-          curl -L --fail --retry 5 -o /tmp/data.bin "${{ inputs.data_url || 'https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip' }}"
-          ls -lh /tmp/data.bin
+          df -h . | tail -1
+          info=$(curl -sIL -o /dev/null -w "status=%{http_code} size=%{size_download} final=%{url_effective}" "$URL" || true)
+          echo "::notice title=HEAD::$info"
+          curl -L -sS --retry 5 -o /tmp/data.bin -w "%{http_code}" "$URL" > /tmp/code.txt 2> /tmp/curl.err || true
+          code=$(cat /tmp/code.txt); echo "::notice title=GET::code=$code bytes=$(stat -c %s /tmp/data.bin 2>/dev/null) err=$(head -c 200 /tmp/curl.err)"
+          [ "$code" = "200" ] || { head -c 300 /tmp/data.bin | tr '\n' ' ' | sed 's/^/::error title=Body::/'; echo; exit 1; }
           if file /tmp/data.bin | grep -qi zip; then
-            unzip -j -o /tmp/data.bin "*${{ inputs.h5_name || 'N-CMAPSS_DS02-006.h5' }}" -d data/ncmapss
+            unzip -l /tmp/data.bin | head -30 | while read -r l; do echo "::notice title=zip::$l"; done
+            unzip -j -o /tmp/data.bin "*$H5" -d data/ncmapss
           else
-            mv /tmp/data.bin "data/ncmapss/${{ inputs.h5_name || 'N-CMAPSS_DS02-006.h5' }}"
+            mv /tmp/data.bin "data/ncmapss/$H5"
           fi
           rm -f /tmp/data.bin
           ls -lh data/ncmapss
