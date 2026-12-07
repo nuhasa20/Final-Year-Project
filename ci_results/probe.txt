@@ -1,0 +1,32 @@
+2026-12-07 20:23:48.215300
+== HuggingFace datasets
+-- ncmapss [200]
+NovaBenya/N-CMAPSS_DS02-006.h5 dl=662
+-- n-cmapss [200]
+NovaBenya/N-CMAPSS_DS02-006.h5 dl=662
+-- cmapss [200]
+lpmora/cmapss_color_img_and_txt-v2 dl=55
+penikmatrumput/nasa-cmapss-rul dl=670
+NovaBenya/N-CMAPSS_DS02-006.h5 dl=662
+uncledecart/cmapss-turbofan-preprocessed dl=47
+DeveloperMindset123/CMAPSS_Jet_Engine_Simulated_Data dl=318
+kemhug11/nasa-cmapss-rul dl=143
+junjie204/cmapss-turbofan-preprocessed dl=18
+saediscrazy/nasa-cmapss-rul dl=182
+mdrafsanisdani/nasa-cmapss-rul dl=113
+gabrieleformis/cmapss-dataset dl=184
+THULab/nasa_cmapss_rul dl=39
+AI4Manufacturing/CMAPSS dl=27
+AI4Manufacturing/CMAPSS-annotated dl=18
+ZephyrNTempest/C-MAPSS dl=231
+GAOCHAO1/nasa-cmapss-rul dl=90
+-- turbofan run-to-failure [200]
+== catalog.data.gov
+ERR
+HTTP Error 404: Not Found
+== S3 NASA objects
+https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip -> ['HTTP/1.1 403 Forbidden']
+https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip -> ['HTTP/1.1 403 Forbidden']
+https://phm-datasets.s3.amazonaws.com/NASA/10.+FEMTO+Bearing.zip -> ['HTTP/1.1 403 Forbidden']
+== ETH search
+ERR HTTP Error 403: Forbidden
