@@ -1,0 +1,33 @@
+name: data-probe
+on:
+  push:
+    branches: [probe-data]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe candidate N-CMAPSS URLs
+        run: |
+          mkdir -p ci_results
+          {
+            date -u
+            df -h / | tail -1
+            for u in \
+              "https://phm-datasets.s3.amazonaws.com/NASA/17.+Turbofan+Engine+Degradation+Simulation+Data+Set+2.zip" \
+              "https://data.nasa.gov/docs/legacy/CMAPSSData.zip" \
+              "https://ti.arc.nasa.gov/c/ac/"; do
+              echo "== $u"
+              curl -sIL -m 60 "$u" | grep -iE "^HTTP|content-length|content-type|location" | head -8
+            done
+          } > ci_results/probe.txt 2>&1
+          cat ci_results/probe.txt
+      - name: Commit results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add ci_results
+          git commit -m "ci: data probe results" || true
+          git push || true
