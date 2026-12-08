@@ -18,7 +18,7 @@ jobs:
       - name: Download archive and describe every file
         run: |
           df -h . | tail -1
-          python scripts/inspect_ncmapss.py
+          python scripts/extract_ncmapss.py
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Commit results
