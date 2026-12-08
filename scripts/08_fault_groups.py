@@ -26,7 +26,8 @@ for u, r in last.iterrows():
     hit = [m for m in MODS if any(abs(r[c]) > THR for c in hcols if c.startswith('h_' + m))]
     lab[u] = '+'.join(hit)
 G = {'fan': 'fan', 'LPC': 'compressor', 'HPC': 'compressor', 'LPC+HPC': 'compressor',
-     'HPT': 'turbine', 'LPT': 'turbine', 'HPT+LPT': 'turbine'}
+     'HPT': 'turbine', 'LPT': 'turbine', 'HPT+LPT': 'turbine',
+     'fan+LPC+HPC+HPT+LPT': 'all_modules'}
 d['fault'] = d.uid.map(lab).map(G)
 sens = [c for c in d.columns if c.startswith('s_')]
 from sklearn.linear_model import Ridge
@@ -69,7 +70,7 @@ R['cv_unit_acc'] = float((V.true == V.pred).mean()); R['cv_n'] = len(V)
 R['majority_units'] = float(V.true.value_counts(normalize=True).iloc[0])
 R['confusion_cv'] = dict(labels=classes, matrix=confusion_matrix(V.true, V.pred, labels=classes).tolist())
 lofo = {}
-for f in ['DS01', 'DS02', 'DS03', 'DS05', 'DS06', 'DS07']:
+for f in ['DS01', 'DS02', 'DS03', 'DS05', 'DS06', 'DS07', 'DS08a', 'DS08c']:
     U = run(d[d.file != f], d[d.file == f], mk())
     lofo[f] = dict(unit_acc=float((U.true == U.pred).mean()), n=len(U), true=U.true.iloc[0] if U.true.nunique() == 1 else 'mixed')
 R['leave_one_file_out'] = lofo

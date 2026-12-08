@@ -1,27 +1,37 @@
 {
- "official_unit_acc": 0.9655172413793104,
- "official_n": 29,
- "cv_unit_acc": 0.9864864864864865,
- "cv_n": 74,
- "majority_units": 0.5945945945945946,
+ "official_unit_acc": 0.9230769230769231,
+ "official_n": 39,
+ "cv_unit_acc": 0.9595959595959596,
+ "cv_n": 99,
+ "majority_units": 0.4444444444444444,
  "confusion_cv": {
   "labels": [
+   "all_modules",
    "compressor",
    "fan",
    "turbine"
   ],
   "matrix": [
    [
-    20,
+    23,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    19,
     0,
     0
    ],
    [
     1,
+    0,
     9,
     0
    ],
    [
+    0,
     0,
     0,
     44
@@ -58,6 +68,16 @@
    "unit_acc": 1.0,
    "n": 10,
    "true": "turbine"
+  },
+  "DS08a": {
+   "unit_acc": 1.0,
+   "n": 15,
+   "true": "all_modules"
+  },
+  "DS08c": {
+   "unit_acc": 0.8,
+   "n": 10,
+   "true": "all_modules"
   }
  },
  "note": "fan occurs in DS04 only, so it cannot be held out"
