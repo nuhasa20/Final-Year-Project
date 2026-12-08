@@ -1,0 +1,4 @@
+model,rul_rmse,rul_rmse_std,rul_mae,rul_mae_std,rul_score,rul_score_std,degraded_auc,degraded_auc_std,degraded_f1,degraded_f1_std,degraded_recall,degraded_recall_std,imminent_auc,imminent_auc_std,imminent_f1,imminent_f1_std,imminent_recall,imminent_recall_std,imminent_precision,imminent_precision_std
+LSTM_RUL_only,15.9862,2.0417,11.8758,1.592,446.2046,140.8097,0.5261,0.0855,0.9259,0.0,1.0,0.0,0.85,0.071,0.6207,0.1037,0.9653,0.026,0.4678,0.1216
+LSTM_multitask,23.3032,3.3872,18.9278,3.5307,1051.8321,359.8264,0.624,0.1392,0.7748,0.1358,0.7307,0.2328,0.7002,0.1124,0.5277,0.0024,0.9931,0.0098,0.3593,0.0027
+HGB_baseline,19.3235,0.0,13.6021,0.0,714.9666,0.0,0.5,0.0,0.9259,0.0,1.0,0.0,0.6987,0.0,0.6053,0.0,0.9583,0.0,0.4423,0.0
