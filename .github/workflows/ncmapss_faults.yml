@@ -1,7 +1,6 @@
 name: ncmapss-faults-inspect
 on:
-  push:
-    branches: [ncmapss-faults]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
