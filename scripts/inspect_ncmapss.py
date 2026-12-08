@@ -62,21 +62,10 @@ def describe(path):
     return info
 
 
-zp = get_zip()
-out = []
-with zipfile.ZipFile(zp) as z:
-    names = sorted(n for n in z.namelist() if n.endswith('.h5'))
-    note('zip-members', names)
-    for n in names:
-        target = OUT / Path(n).name
-        with z.open(n) as src, open(target, 'wb') as dst:
-            while chunk := src.read(1 << 24):
-                dst.write(chunk)
-        try:
-            out.append(describe(target))
-            note('described', target.name)
-        except Exception as e:
-            note('describe-failed', f'{target.name}: {e!r}', 'warning')
-        target.unlink()
+HF = 'https://huggingface.co/datasets/NovaBenya/N-CMAPSS_DS02-006.h5/resolve/main/N-CMAPSS_DS02-006.h5'
+target = OUT / 'N-CMAPSS_DS02-006.h5'
+subprocess.run(['curl', '-sSL', '--fail', '-o', str(target), HF], check=True)
+note('downloaded', f'{target} {target.stat().st_size}')
+out = [describe(target)]
 json.dump(out, open(RES / 'inspect.json', 'w'), indent=1)
 print(json.dumps([{k: v for k, v in o.items() if k != 'units'} for o in out], indent=1))
