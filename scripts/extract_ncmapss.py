@@ -50,6 +50,9 @@ assets = subprocess.run(['gh', 'release', 'view', TAG, '--repo', REPO, '--json',
 for a in sorted(assets):
     if not a.endswith('.zip'):
         continue
+    tag0 = a.split('_')[1].split('.')[0].split('-')[0]
+    if (RES / f'cycles_{tag0}.csv.gz').exists():
+        continue
     subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
     with zipfile.ZipFile(OUT / a) as z:
         for n in z.namelist():
