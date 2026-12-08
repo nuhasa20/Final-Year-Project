@@ -62,10 +62,26 @@ def describe(path):
     return info
 
 
-HF = 'https://huggingface.co/datasets/NovaBenya/N-CMAPSS_DS02-006.h5/resolve/main/N-CMAPSS_DS02-006.h5'
-target = OUT / 'N-CMAPSS_DS02-006.h5'
-subprocess.run(['curl', '-sSL', '--fail', '-o', str(target), HF], check=True)
-note('downloaded', f'{target} {target.stat().st_size}')
-out = [describe(target)]
-json.dump(out, open(RES / 'inspect.json', 'w'), indent=1)
-print(json.dumps([{k: v for k, v in o.items() if k != 'units'} for o in out], indent=1))
+REPO = os.environ.get('GITHUB_REPOSITORY', 'nuhasa20/Final-Year-Project')
+TAG = 'ncmapss-ds01-ds08'
+out = []
+assets = subprocess.run(['gh', 'release', 'view', TAG, '--repo', REPO, '--json', 'assets', '-q', '.assets[].name'],
+                        check=True, capture_output=True, text=True).stdout.split()
+note('assets', assets)
+for a in sorted(assets):
+    if not a.endswith('.zip'):
+        continue
+    subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
+    with zipfile.ZipFile(OUT / a) as z:
+        for n in z.namelist():
+            if n.endswith('.h5'):
+                z.extract(n, OUT)
+                h5 = OUT / n
+                try:
+                    out.append(describe(h5))
+                    note('described', n)
+                except Exception as e:
+                    note('describe-failed', f'{n}: {e!r}', 'warning')
+                h5.unlink()
+    (OUT / a).unlink()
+json.dump(out, open(RES / 'inspect_all.json', 'w'), indent=1)
