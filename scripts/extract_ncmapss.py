@@ -75,7 +75,16 @@ for a in sorted(assets):
                 h5 = OUT / n
                 open_ok(h5)
                 tag = Path(n).stem.split('_')[1].split('-')[0]
-                d = pd.concat([table(h5, 'dev', tag), table(h5, 'test', tag)])
+                parts = []
+                for sp in ('dev', 'test'):
+                    try:
+                        parts.append(table(h5, sp, tag))
+                    except Exception as e:
+                        print('SKIPPED', tag, sp, repr(e)[:150], flush=True)
+                if not parts:
+                    h5.unlink()
+                    continue
+                d = pd.concat(parts)
                 d.to_csv(RES / f'cycles_{tag}.csv.gz', index=False, float_format='%.5g')
                 print('done', tag, d.shape, flush=True)
                 h5.unlink()
