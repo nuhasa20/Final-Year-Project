@@ -1,0 +1,159 @@
+name: Upload N-CMAPSS DS01-DS08 to Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror-ncmapss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Create Release if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view ncmapss-ds01-ds08 --repo "$REPO" >/dev/null 2>&1; then
+            gh release create ncmapss-ds01-ds08 \
+              --repo "$REPO" \
+              --title "NASA PCoE N-CMAPSS (Turbofan Engine Degradation Simulation Data Set-2: DS01–DS08)" \
+              --notes "Individual assets extracted and CRC32-verified from NASA PCoE Turbofan Engine Degradation Simulation Data Set-2 (N-CMAPSS, DS01–DS08). Each .h5 file is packaged in its own .zip (< 2 GiB) to comply with GitHub Release asset size limits."
+          fi
+
+      - name: Stream, verify, and upload each dataset file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import struct
+          import subprocess
+          import time
+          import urllib.request
+          import zlib
+
+          URL = "https://drive.usercontent.google.com/download?id=1X9pHm2E3U0bZZbXIhJubVGSL3rtzqFkn&export=download&confirm=t"
+          TAG = "ncmapss-ds01-ds08"
+          REPO = os.environ["REPO"]
+          CHUNK = 32 * 1024 * 1024  # 32 MiB
+
+          def fetch_range(start, end, retries=6):
+              for attempt in range(retries):
+                  try:
+                      req = urllib.request.Request(URL, headers={"Range": f"bytes={start}-{end}"})
+                      with urllib.request.urlopen(req, timeout=120) as resp:
+                          data = resp.read()
+                      if len(data) == (end - start + 1):
+                          return data
+                      raise RuntimeError(f"Short read {len(data)} != {end - start + 1}")
+                  except Exception as e:
+                      if attempt == retries - 1:
+                          raise
+                      print(f"Retry {attempt+1} for {start}-{end}: {e}", flush=True)
+                      time.sleep(2 ** attempt)
+
+          # Discover total size and central directory
+          req0 = urllib.request.Request(URL, headers={"Range": "bytes=0-0"})
+          with urllib.request.urlopen(req0, timeout=30) as r0:
+              cr = r0.headers["Content-Range"]
+              total = int(cr.split("/")[1])
+          print(f"Remote archive total bytes: {total}", flush=True)
+
+          tail = fetch_range(total - 65536, total - 1)
+          z64 = tail.rfind(b"PK\x06\x06")
+          _, _, _, _, _, _, _, _, cd_size, cd_offset = struct.unpack("<4sQHHIIQQQQ", tail[z64:z64+56])
+          cd = fetch_range(cd_offset, cd_offset + cd_size - 1)
+
+          pos = 0
+          entries = []
+          while pos < len(cd):
+              ver_m, ver_n, flags, comp, mtime, mdate, crc, csz, usz, fnlen, exlen, cmlen, dstart, iattr, eattr, lhoff = struct.unpack("<HHHHHHIIIHHHHHII", cd[pos+4:pos+46])
+              fn = cd[pos+46:pos+46+fnlen].decode("utf-8", "replace")
+              ex = cd[pos+46+fnlen:pos+46+fnlen+exlen]
+              epos = 0
+              while epos + 4 <= len(ex):
+                  eid, esz = struct.unpack("<HH", ex[epos:epos+4])
+                  if eid == 1:
+                      vals = list(struct.unpack("<" + "Q" * (esz // 8), ex[epos+4:epos+4+esz]))
+                      vi = 0
+                      if usz == 0xFFFFFFFF: usz = vals[vi]; vi += 1
+                      if csz == 0xFFFFFFFF: csz = vals[vi]; vi += 1
+                      if lhoff == 0xFFFFFFFF: lhoff = vals[vi]; vi += 1
+                  epos += 4 + esz
+              if not fn.endswith("/"):
+                  entries.append((fn, comp, mtime, mdate, crc, csz, usz, lhoff))
+              pos += 46 + fnlen + exlen + cmlen
+
+          existing_json = subprocess.check_output(["gh", "release", "view", TAG, "--repo", REPO, "--json", "assets"]).decode()
+          existing = {a["name"]: a["size"] for a in json.loads(existing_json).get("assets", [])}
+
+          os.makedirs("work", exist_ok=True)
+          for fn, comp, mtime, mdate, crc, csz, usz, lhoff in entries:
+              base = os.path.basename(fn)
+              is_h5 = base.endswith(".h5")
+              out_name = f"{base}.zip" if is_h5 else base
+              if out_name in existing and existing[out_name] > 0:
+                  print(f"[SKIP] {out_name} already in release ({existing[out_name]} bytes)", flush=True)
+                  continue
+
+              hdr = fetch_range(lhoff, lhoff + 29)
+              _, _, _, _, _, _, _, _, _, fnl, exl = struct.unpack("<4sHHHHHIIIHH", hdr)
+              data_start = lhoff + 30 + fnl + exl
+              data_end = data_start + csz - 1
+
+              out_path = os.path.join("work", out_name)
+              decomp = zlib.decompressobj(-15)
+              calc_crc = 0
+              calc_usz = 0
+              t0 = time.time()
+
+              if is_h5:
+                  base_b = base.encode("utf-8")
+                  with open(out_path, "wb") as f:
+                      f.write(struct.pack("<4sHHHHHIIIHH", b"PK\x03\x04", 20, 0, comp, mtime, mdate, crc, csz, usz, len(base_b), 0))
+                      f.write(base_b)
+                      cur = data_start
+                      while cur <= data_end:
+                          end = min(cur + CHUNK - 1, data_end)
+                          buf = fetch_range(cur, end)
+                          f.write(buf)
+                          dec = decomp.decompress(buf)
+                          calc_crc = zlib.crc32(dec, calc_crc)
+                          calc_usz += len(dec)
+                          cur = end + 1
+                      tail_dec = decomp.flush()
+                      calc_crc = zlib.crc32(tail_dec, calc_crc)
+                      calc_usz += len(tail_dec)
+                      cd_off = f.tell()
+                      cd_rec = struct.pack("<4sHHHHHHIIIHHHHHII", b"PK\x01\x02", 20, 20, 0, comp, mtime, mdate, crc, csz, usz, len(base_b), 0, 0, 0, 0, 0, 0) + base_b
+                      f.write(cd_rec)
+                      f.write(struct.pack("<4sHHHHIIH", b"PK\x05\x06", 0, 0, 1, 1, len(cd_rec), cd_off, 0))
+              else:
+                  with open(out_path, "wb") as f:
+                      cur = data_start
+                      while cur <= data_end:
+                          end = min(cur + CHUNK - 1, data_end)
+                          buf = fetch_range(cur, end)
+                          dec = decomp.decompress(buf)
+                          f.write(dec)
+                          calc_crc = zlib.crc32(dec, calc_crc)
+                          calc_usz += len(dec)
+                          cur = end + 1
+                      tail_dec = decomp.flush()
+                      f.write(tail_dec)
+                      calc_crc = zlib.crc32(tail_dec, calc_crc)
+                      calc_usz += len(tail_dec)
+
+              assert calc_usz == usz, f"Size mismatch for {base}: {calc_usz} != {usz}"
+              assert (calc_crc & 0xFFFFFFFF) == crc, f"CRC mismatch for {base}: {calc_crc:#x} != {crc:#x}"
+              print(f"[VERIFIED] {out_name} size={os.path.getsize(out_path)} elapsed={time.time()-t0:.1f}s", flush=True)
+
+              subprocess.run(["gh", "release", "upload", TAG, out_path, "--repo", REPO, "--clobber"], check=True)
+              os.remove(out_path)
+              print(f"[UPLOADED] {out_name}", flush=True)
+          PY
