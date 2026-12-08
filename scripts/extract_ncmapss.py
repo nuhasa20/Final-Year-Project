@@ -26,6 +26,20 @@ def names(f, key, n):
     return [str(i) for i in range(n)]
 
 
+def open_ok(path):
+    import re
+    try:
+        h5py.File(path, 'r').close()
+    except OSError as e:
+        m = re.search(r'eof = (\d+).*stored_eof = (\d+)', str(e))
+        if not m:
+            raise
+        have, want = int(m.group(1)), int(m.group(2))
+        print('padding', path, want - have, 'bytes', flush=True)
+        with open(path, 'ab') as f:
+            f.write(b'\0' * (want - have))
+
+
 def table(path, split, tag):
     with h5py.File(path, 'r') as f:
         W, Xs, A, T = (f[f'{p}_{split}'][::K] for p in ('W', 'X_s', 'A', 'T'))
@@ -59,6 +73,7 @@ for a in sorted(assets):
             if n.endswith('.h5'):
                 z.extract(n, OUT)
                 h5 = OUT / n
+                open_ok(h5)
                 tag = Path(n).stem.split('_')[1].split('-')[0]
                 d = pd.concat([table(h5, 'dev', tag), table(h5, 'test', tag)])
                 d.to_csv(RES / f'cycles_{tag}.csv.gz', index=False, float_format='%.5g')
