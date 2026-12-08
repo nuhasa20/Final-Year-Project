@@ -1,7 +1,8 @@
 name: Upload N-CMAPSS DS01-DS08 to Release
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [ds08-retry]
 
 permissions:
   contents: write
@@ -42,7 +43,7 @@ jobs:
           REPO = os.environ["REPO"]
           CHUNK = 32 * 1024 * 1024  # 32 MiB
 
-          def fetch_range(start, end, retries=6):
+          def fetch_range(start, end, retries=12):
               for attempt in range(retries):
                   try:
                       req = urllib.request.Request(URL, headers={"Range": f"bytes={start}-{end}"})
@@ -55,7 +56,7 @@ jobs:
                       if attempt == retries - 1:
                           raise
                       print(f"Retry {attempt+1} for {start}-{end}: {e}", flush=True)
-                      time.sleep(2 ** attempt)
+                      time.sleep(min(60, 2 ** attempt))
 
           # Discover total size and central directory
           req0 = urllib.request.Request(URL, headers={"Range": "bytes=0-0"})
