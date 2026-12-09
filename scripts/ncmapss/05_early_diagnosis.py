@@ -1,42 +1,24 @@
-import glob
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.preprocessing import StandardScaler
 
-RES = Path('results/NCMAPSS_faults')
-THR, BASE, LAST = 0.002, 10, 10
-MODS = ['fan', 'LPC', 'HPC', 'HPT', 'LPT']
-G = {'fan': 'fan', 'LPC+HPC': 'compressor', 'HPC': 'compressor', 'HPT': 'turbine', 'LPT': 'turbine',
-     'HPT+LPT': 'turbine', 'fan+LPC+HPC+HPT+LPT': 'all'}
+from faultkit import RESULTS as RES
+from faultkit.tables import load
+
+LAST = 10
 FR = [0.3, 0.5, 0.7, 1.0]
 
-d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(RES / 'cycles_*.csv.gz')))], ignore_index=True)
-d['uid'] = d.file + '_' + d.unit.astype(str)
-d = d.sort_values(['uid', 'cycle']).reset_index(drop=True)
-hc = [c for c in d.columns if c.startswith('h_')]
-last = d.groupby('uid').tail(1).set_index('uid')
-lab = {u: '+'.join(m for m in MODS if any(abs(r[c]) > THR for c in hc if c.startswith('h_' + m))) for u, r in last.iterrows()}
-d['pat'] = d.uid.map(lab)
-d['grp'] = d.pat.map(G)
-sens = [c for c in d.columns if c.startswith('s_')]
-wc = [c for c in d.columns if c.startswith('w_') and c.endswith('_m')]
-early = d.groupby('uid').cumcount() < BASE
-gm = make_pipeline(StandardScaler(), PolynomialFeatures(2), Ridge(alpha=1.0)).fit(d.loc[early, wc], d.loc[early, sens])
-r = pd.DataFrame(d[sens].to_numpy() - gm.predict(d[wc]), columns=[c + '_r' for c in sens])
-r['uid'] = d.uid
-feat = []
-for c in [c for c in r.columns if c.endswith('_r')]:
-    b = r.groupby('uid')[c].transform(lambda x: x.iloc[:BASE].mean())
-    d[c + '_d'] = (r[c] - b).groupby(r.uid).transform(lambda x: x.rolling(8, min_periods=1).mean())
-    feat.append(c + '_d')
-d['frac'] = d.cycle / d.groupby('uid').cycle.transform('max')
-d = d[d.cycle > BASE].reset_index(drop=True)
+d, feat = load()
 print('patterns:', d.groupby('pat').uid.nunique().to_dict(), flush=True)
 
 

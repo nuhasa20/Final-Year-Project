@@ -7,11 +7,11 @@ import h5py
 import numpy as np
 import pandas as pd
 
+from . import RESULTS as RES, ROOT
+
+OUT = ROOT / 'data' / 'ncmapss'
+
 K = 10
-OUT = Path('data/ncmapss')
-RES = Path('results/NCMAPSS_faults')
-OUT.mkdir(parents=True, exist_ok=True)
-RES.mkdir(parents=True, exist_ok=True)
 REPO = os.environ.get('GITHUB_REPOSITORY', 'nuhasa20/Final-Year-Project')
 TAG = 'ncmapss-ds01-ds08'
 
@@ -59,33 +59,36 @@ def table(path, split, tag):
     return out
 
 
-assets = subprocess.run(['gh', 'release', 'view', TAG, '--repo', REPO, '--json', 'assets', '-q', '.assets[].name'],
-                        check=True, capture_output=True, text=True).stdout.split()
-for a in sorted(assets):
-    if not a.endswith('.zip'):
-        continue
-    tag0 = a.split('_')[1].split('.')[0].split('-')[0]
-    if (RES / f'cycles_{tag0}.csv.gz').exists():
-        continue
-    subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
-    with zipfile.ZipFile(OUT / a) as z:
-        for n in z.namelist():
-            if n.endswith('.h5'):
-                z.extract(n, OUT)
-                h5 = OUT / n
-                open_ok(h5)
-                tag = Path(n).stem.split('_')[1].split('-')[0]
-                parts = []
-                for sp in ('dev', 'test'):
-                    try:
-                        parts.append(table(h5, sp, tag))
-                    except Exception as e:
-                        print('SKIPPED', tag, sp, repr(e)[:150], flush=True)
-                if not parts:
+def run():
+    OUT.mkdir(parents=True, exist_ok=True)
+    RES.mkdir(parents=True, exist_ok=True)
+    assets = subprocess.run(['gh', 'release', 'view', TAG, '--repo', REPO, '--json', 'assets', '-q', '.assets[].name'],
+                            check=True, capture_output=True, text=True).stdout.split()
+    for a in sorted(assets):
+        if not a.endswith('.zip'):
+            continue
+        tag0 = a.split('_')[1].split('.')[0].split('-')[0]
+        if (RES / f'cycles_{tag0}.csv.gz').exists():
+            continue
+        subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
+        with zipfile.ZipFile(OUT / a) as z:
+            for n in z.namelist():
+                if n.endswith('.h5'):
+                    z.extract(n, OUT)
+                    h5 = OUT / n
+                    open_ok(h5)
+                    tag = Path(n).stem.split('_')[1].split('-')[0]
+                    parts = []
+                    for sp in ('dev', 'test'):
+                        try:
+                            parts.append(table(h5, sp, tag))
+                        except Exception as e:
+                            print('SKIPPED', tag, sp, repr(e)[:150], flush=True)
+                    if not parts:
+                        h5.unlink()
+                        continue
+                    d = pd.concat(parts)
+                    d.to_csv(RES / f'cycles_{tag}.csv.gz', index=False, float_format='%.5g')
+                    print('done', tag, d.shape, flush=True)
                     h5.unlink()
-                    continue
-                d = pd.concat(parts)
-                d.to_csv(RES / f'cycles_{tag}.csv.gz', index=False, float_format='%.5g')
-                print('done', tag, d.shape, flush=True)
-                h5.unlink()
-    (OUT / a).unlink()
+        (OUT / a).unlink()
