@@ -2,7 +2,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / 'data' / 'cmapss'
-RESULTS = ROOT / 'results'
+RESULTS = ROOT / 'results' / 'cmapss'
 SUBSETS = ['FD001', 'FD002', 'FD003', 'FD004']
 THREADS = 2
 
