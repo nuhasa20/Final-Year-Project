@@ -42,10 +42,10 @@ def open_ok(path):
 
 def table(path, split, tag):
     with h5py.File(path, 'r') as f:
-        W, Xs, A, T = (f[f'{p}_{split}'][::K] for p in ('W', 'X_s', 'A', 'T'))
-        wn, sn, tn = names(f, 'W_var', W.shape[1]), names(f, 'X_s_var', Xs.shape[1]), names(f, 'T_var', T.shape[1])
-    feats = [f'w_{n}' for n in wn] + [f's_{n}' for n in sn]
-    df = pd.DataFrame(np.hstack([W, Xs]).astype(np.float32), columns=feats)
+        W, Xs, Xv, A, T = (f[f'{p}_{split}'][::K] for p in ('W', 'X_s', 'X_v', 'A', 'T'))
+        wn, sn, vn, tn = names(f, 'W_var', W.shape[1]), names(f, 'X_s_var', Xs.shape[1]), names(f, 'X_v_var', Xv.shape[1]), names(f, 'T_var', T.shape[1])
+    feats = [f'w_{n}' for n in wn] + [f's_{n}' for n in sn] + [f'v_{n}' for n in vn]
+    df = pd.DataFrame(np.hstack([W, Xs, Xv]).astype(np.float32), columns=feats)
     tcols = [f'h_{n}' for n in tn]
     for i, c in enumerate(tcols):
         df[c] = T[:, i].astype(np.float32)
@@ -68,7 +68,8 @@ def run():
         if not a.endswith('.zip'):
             continue
         tag0 = a.split('_')[1].split('.')[0].split('-')[0]
-        if (RES / f'cycles_{tag0}.csv.gz').exists():
+        path0 = RES / f'cycles_{tag0}.csv.gz'
+        if path0.exists() and any(c.startswith('v_') for c in pd.read_csv(path0, nrows=0).columns):
             continue
         subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
         with zipfile.ZipFile(OUT / a) as z:

@@ -1,6 +1,7 @@
 name: extract-ncmapss
 on:
-  workflow_dispatch:
+  push:
+    branches: [xv-extract]
 permissions:
   contents: write
 jobs:
