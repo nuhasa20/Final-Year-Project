@@ -12,7 +12,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from faultkit import RESULTS as RES
+from faultkit import RESULTS as RES, SUFFIX
 from faultkit.tables import load
 
 LAST = 10
@@ -103,4 +103,4 @@ for k in ('official', 'groupkfold5', 'leave_one_file_out_pattern'):
     print(k)
     for name, v in R[k].items():
         print(' ', name, 'n=%d acc=%.3f' % (v['n'], v['acc']), {t: (round(a['coverage'], 2), None if a['acc'] is None else round(a['acc'], 2)) for t, a in v['abstain'].items()})
-json.dump(R, open(RES / 'early_diagnosis.json', 'w'), indent=1)
+json.dump(R, open(RES / f'early_diagnosis{SUFFIX}.json', 'w'), indent=1)

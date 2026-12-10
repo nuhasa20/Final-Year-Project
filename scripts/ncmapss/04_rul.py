@@ -10,7 +10,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
-from faultkit import RESULTS as RES
+from faultkit import RESULTS as RES, SUFFIX
 from faultkit.tables import load
 
 CAP, ALPHA = 60, 0.1
@@ -64,4 +64,4 @@ for f in sorted(d.file.unique()):
     lofo[f] = dict(rmse=float(np.sqrt(np.mean((p - y) ** 2))), coverage=float(np.mean(np.abs(y - p) <= q)))
 R['leave_one_file_out'] = lofo
 print(json.dumps(R, indent=1))
-json.dump(R, open(RES / 'rul.json', 'w'), indent=1)
+json.dump(R, open(RES / f'rul{SUFFIX}.json', 'w'), indent=1)

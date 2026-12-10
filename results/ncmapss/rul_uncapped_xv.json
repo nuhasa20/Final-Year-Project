@@ -1,0 +1,42 @@
+{
+ "all_9_files": {
+  "sensors_plus_cycle": {
+   "n_units_test": 39,
+   "rmse": 7.567638917870968,
+   "mae": 5.64449077368485,
+   "nasa_score_mean": 0.9458565701299783,
+   "unit_rmse_mean": 7.205932437146143,
+   "interval90_halfwidth": 18.724351080019815,
+   "coverage90": 0.9748822605965463
+  },
+  "sensors_only": {
+   "n_units_test": 39,
+   "rmse": 7.829405340249468,
+   "mae": 5.785109802070162,
+   "nasa_score_mean": 0.9965143871426607,
+   "unit_rmse_mean": 7.393791000540796,
+   "interval90_halfwidth": 19.477890718650364,
+   "coverage90": 0.9686028257456829
+  }
+ },
+ "without_DS02": {
+  "sensors_plus_cycle": {
+   "n_units_test": 36,
+   "rmse": 7.882154675035677,
+   "mae": 5.876173811443976,
+   "nasa_score_mean": 0.9766057008567487,
+   "unit_rmse_mean": 7.565176386278105,
+   "interval90_halfwidth": 13.964957050620491,
+   "coverage90": 0.9065656565656566
+  },
+  "sensors_only": {
+   "n_units_test": 36,
+   "rmse": 8.082767776186175,
+   "mae": 6.0949447816901365,
+   "nasa_score_mean": 1.0173048714573152,
+   "unit_rmse_mean": 7.762553235839217,
+   "interval90_halfwidth": 13.781458012006883,
+   "coverage90": 0.9023569023569024
+  }
+ }
+}

@@ -13,7 +13,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from faultkit import RESULTS as RES
+from faultkit import RESULTS as RES, SUFFIX
 from faultkit.tables import load
 
 d, feat = load()
@@ -46,4 +46,4 @@ for f in ['DS01', 'DS02', 'DS03', 'DS05', 'DS06', 'DS07', 'DS08a', 'DS08c']:
 R['leave_one_file_out'] = lofo
 R['note'] = 'fan occurs in DS04 only, so it cannot be held out'
 print(json.dumps(R['leave_one_file_out'], indent=1))
-json.dump(R, open(RES / 'fault_groups.json', 'w'), indent=1)
+json.dump(R, open(RES / f'fault_groups{SUFFIX}.json', 'w'), indent=1)

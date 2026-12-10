@@ -6,7 +6,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
-from . import RESULTS
+from . import RESULTS, XV
 
 THR = 0.002
 BASE = 10
@@ -23,7 +23,7 @@ GROUPS = {
 }
 
 
-def load():
+def load(use_xv=XV):
     d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(str(RESULTS / 'cycles_*.csv.gz')))], ignore_index=True)
     d['uid'] = d.file + '_' + d.unit.astype(str)
     d = d.sort_values(['uid', 'cycle']).reset_index(drop=True)
@@ -33,7 +33,7 @@ def load():
              for u, r in final.iterrows()}
     d['pat'] = d.uid.map(label)
     d['grp'] = d.pat.map(GROUPS)
-    sens = [c for c in d.columns if c.startswith('s_')]
+    sens = [c for c in d.columns if c.startswith('s_') or (use_xv and c.startswith('v_'))]
     cond = [c for c in d.columns if c.startswith('w_') and c.endswith('_m')]
     healthy = d.groupby('uid').cumcount() < BASE
     model = make_pipeline(StandardScaler(), PolynomialFeatures(2), Ridge(alpha=1.0)).fit(d.loc[healthy, cond], d.loc[healthy, sens])

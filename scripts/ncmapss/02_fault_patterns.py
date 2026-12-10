@@ -14,7 +14,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from faultkit import RESULTS as RES
+from faultkit import RESULTS as RES, SUFFIX
 from faultkit.tables import load
 
 d, feat = load()
@@ -60,5 +60,5 @@ for i, (a, b) in enumerate(gkf.split(d, groups=d.uid)):
 R['groupkfold_unit_acc'] = {m: [fold[i][m]['unit_acc'] for i in fold] for m in ('logreg', 'hgb')}
 R['groupkfold_cycle_acc'] = {m: [fold[i][m]['cycle_acc'] for i in fold] for m in ('logreg', 'hgb')}
 R['majority_baseline_cycle_acc'] = float(d.fault.value_counts(normalize=True).iloc[0])
-json.dump(R, open(RES / 'fault_patterns.json', 'w'), indent=1)
+json.dump(R, open(RES / f'fault_patterns{SUFFIX}.json', 'w'), indent=1)
 print('majority', R['majority_baseline_cycle_acc'])
