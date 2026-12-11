@@ -1,0 +1,15 @@
+rmse_capped 6.448
+cov90_raw 0.861
+cov90_cal 0.944
+width90_raw 19.426
+width90_cal 22.382
+lower5_cal 0.956
+Cf 25 {'median': 17.4, 'median_minus_margin': 11.2, 'fixed_schedule': 20.3, 'conformal_lower': 11.1}
+Cf 50 {'median': 33.2, 'median_minus_margin': 12.1, 'fixed_schedule': 29.0, 'conformal_lower': 11.7}
+Cf 100 {'median': 64.9, 'median_minus_margin': 13.5, 'fixed_schedule': 29.9, 'conformal_lower': 15.2}
+Cf 200 {'median': 128.2, 'median_minus_margin': 15.2, 'fixed_schedule': 29.9, 'conformal_lower': 18.1}
+Cf 400 {'median': 254.9, 'median_minus_margin': 16.6, 'fixed_schedule': 29.9, 'conformal_lower': 23.9}
+cap 1.05 {'fcfs': (54.2, 0.395), 'edf': (21.8, 0.133), 'optimal': (17.1, 0.084)}
+cap 1.25 {'fcfs': (54.2, 0.395), 'edf': (21.8, 0.133), 'optimal': (17.1, 0.084)}
+cap 1.7 {'fcfs': (45.2, 0.264), 'edf': (17.2, 0.017), 'optimal': (13.1, 0.026)}
+cap 2.5 {'fcfs': (39.3, 0.178), 'edf': (15.8, 0.009), 'optimal': (12.7, 0.021)}
