@@ -52,7 +52,10 @@ def table(path, split, tag):
     df['unit'] = A[:, 0].astype(int)
     df['cycle'] = A[:, 1].astype(int)
     g = df.groupby(['unit', 'cycle'], sort=True)
-    out = pd.concat([g[feats].mean().add_suffix('_m'), g[feats].std().fillna(0).add_suffix('_sd'), g[tcols].mean()], axis=1).reset_index()
+    sv = [c for c in feats if c.startswith('s_') or c.startswith('v_')]
+    ag = g[sv].agg(['min', 'max', 'first', 'last'])
+    ag.columns = [f'{a}_{ {"min": "mn", "max": "mx", "first": "f0", "last": "f1"}[b]}' for a, b in ag.columns]
+    out = pd.concat([g[feats].mean().add_suffix('_m'), g[feats].std().fillna(0).add_suffix('_sd'), ag, g[tcols].mean(), g.size().rename('n')], axis=1).reset_index()
     out['rul'] = out.groupby('unit').cycle.transform('max') - out.cycle
     out.insert(0, 'split', split)
     out.insert(0, 'file', tag)
@@ -69,7 +72,7 @@ def run():
             continue
         tag0 = a.split('_')[1].split('.')[0].split('-')[0]
         path0 = RES / f'cycles_{tag0}.csv.gz'
-        if path0.exists() and any(c.startswith('v_') for c in pd.read_csv(path0, nrows=0).columns):
+        if path0.exists() and 'n' in pd.read_csv(path0, nrows=0).columns:
             continue
         subprocess.run(['gh', 'release', 'download', TAG, '--repo', REPO, '-p', a, '-D', str(OUT), '--clobber'], check=True)
         with zipfile.ZipFile(OUT / a) as z:
