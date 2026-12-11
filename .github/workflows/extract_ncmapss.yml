@@ -1,7 +1,7 @@
 name: extract-ncmapss
 on:
   push:
-    branches: [xv-extract]
+    branches: [improvements]
 permissions:
   contents: write
 jobs:
