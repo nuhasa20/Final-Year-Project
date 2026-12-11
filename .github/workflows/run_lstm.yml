@@ -22,8 +22,11 @@ jobs:
         run: |
           mkdir -p logs
           for xv in 0 1; do
-            FAULTKIT_XV=$xv python scripts/ncmapss/10_lstm.py 2>&1 | tee logs/lstm_xv$xv.log
-            FAULTKIT_XV=$xv python scripts/ncmapss/09_probabilistic.py 2>&1 | tee logs/hgb_xv$xv.log
+            for W in 5 10 20 30; do
+              for H in 32 64; do
+                FAULTKIT_XV=$xv LSTM_W=$W LSTM_HID=$H LSTM_SEEDS=5 LSTM_WD=0.0001 LSTM_TAG=_w${W}_h${H} python scripts/ncmapss/10_lstm.py 2>&1 | tee logs/lstm_w${W}_h${H}_xv$xv.log
+              done
+            done
           done
       - name: Commit results
         run: |

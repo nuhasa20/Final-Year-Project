@@ -1,3 +1,5 @@
+import json
+import os
 import sys
 import time
 import warnings
@@ -19,10 +21,12 @@ from faultkit.tables import load
 from rulkit.models import QLSTM, pinball, predict
 
 torch.set_num_threads(2)
-W = 10
-SEEDS = 3
+W = int(os.environ.get('LSTM_W', 10))
+SEEDS = int(os.environ.get('LSTM_SEEDS', 3))
 EPOCHS = 40
-HID = 32
+HID = int(os.environ.get('LSTM_HID', 32))
+WD = float(os.environ.get('LSTM_WD', 0))
+TAG = os.environ.get('LSTM_TAG', '')
 d, feat = load()
 d['t'] = d.cycle / 100.0
 d['y'] = d.rul.clip(upper=C)
@@ -51,7 +55,7 @@ tt = torch.tensor(TAUS, dtype=torch.float32)
 def train(Xa, ya, Xv, yv, seed):
     torch.manual_seed(seed)
     m = QLSTM(Xa.shape[2], HID)
-    opt = torch.optim.Adam(m.parameters(), 1e-3)
+    opt = torch.optim.Adam(m.parameters(), 1e-3, weight_decay=WD)
     Xa, ya, Xv, yv = map(torch.from_numpy, (Xa, ya, Xv, yv))
     best, bst = 1e9, None
     for ep in range(EPOCHS):
@@ -90,5 +94,10 @@ for fold, (a, b) in enumerate(GroupKFold(5).split(dev, groups=dev.uid)):
     qte.append(np.mean(ps_t, 0))
     print('fold', fold, round(time.time() - t0), 's', flush=True)
 qte_all = np.sort(np.mean(qte, 0), 1)
-res = evaluate(dev, te, oof, qte_all, RES / f'lstm{SUFFIX}.json')
+res = evaluate(dev, te, oof, qte_all, RES / f'lstm{TAG}{SUFFIX}.json')
+m70 = (dev.rul <= 70).to_numpy()
+res['dev_oof_pinball'] = float(pinball(torch.from_numpy(oof[m70] / C).float(), torch.from_numpy(yd[m70]), tt))
+res['config'] = dict(W=W, HID=HID, SEEDS=SEEDS, WD=WD)
+json.dump(res, open(RES / f'lstm{TAG}{SUFFIX}.json', 'w'), indent=1)
+print('dev pinball', res['dev_oof_pinball'])
 print('all-rows rmse', res['all_rows_rmse_capped'])
