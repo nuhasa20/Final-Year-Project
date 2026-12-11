@@ -2,6 +2,7 @@ name: extract-ncmapss
 on:
   push:
     branches: [improvements]
+    paths: [faultkit/extract.py, scripts/ncmapss/01_extract.py]
 permissions:
   contents: write
 jobs:

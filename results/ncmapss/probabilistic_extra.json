@@ -369,5 +369,6 @@
   "cap": 60,
   "max_rul_at_snapshot": 70,
   "n_cal_rows": 3709
- }
+ },
+ "all_rows_rmse_capped": 6.598354705139015
 }
