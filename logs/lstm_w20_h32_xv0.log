@@ -1,0 +1,22 @@
+fold 0 17 s
+fold 1 32 s
+fold 2 47 s
+fold 3 63 s
+fold 4 78 s
+rmse_capped 7.786
+cov90_raw 0.774
+cov90_cal 0.979
+width90_raw 19.255
+width90_cal 27.535
+lower5_cal 0.989
+Cf 25 {'median': 18.2, 'median_minus_margin': 13.1, 'fixed_schedule': 20.3, 'conformal_lower': 12.8}
+Cf 50 {'median': 34.7, 'median_minus_margin': 16.8, 'fixed_schedule': 29.0, 'conformal_lower': 14.8}
+Cf 100 {'median': 67.6, 'median_minus_margin': 14.0, 'fixed_schedule': 29.9, 'conformal_lower': 15.5}
+Cf 200 {'median': 133.4, 'median_minus_margin': 17.3, 'fixed_schedule': 29.9, 'conformal_lower': 15.6}
+Cf 400 {'median': 265.0, 'median_minus_margin': 17.3, 'fixed_schedule': 29.9, 'conformal_lower': 16.0}
+cap 1.05 {'fcfs': (54.2, 0.395), 'edf': (27.7, 0.188), 'optimal': (21.1, 0.123)}
+cap 1.25 {'fcfs': (54.2, 0.395), 'edf': (27.7, 0.188), 'optimal': (21.1, 0.123)}
+cap 1.7 {'fcfs': (45.2, 0.264), 'edf': (20.6, 0.052), 'optimal': (14.6, 0.032)}
+cap 2.5 {'fcfs': (39.3, 0.178), 'edf': (19.1, 0.029), 'optimal': (13.8, 0.019)}
+dev pinball 0.035857975482940674
+all-rows rmse 7.2168494094345
