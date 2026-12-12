@@ -1,0 +1,32 @@
+[
+ {
+  "seed": 0,
+  "best_epoch": 24,
+  "val_pinball": 0.021970238536596298,
+  "sec": 10.8
+ },
+ {
+  "seed": 1,
+  "best_epoch": 21,
+  "val_pinball": 0.024684816598892212,
+  "sec": 10.8
+ },
+ {
+  "seed": 2,
+  "best_epoch": 19,
+  "val_pinball": 0.023099005222320557,
+  "sec": 10.8
+ },
+ {
+  "seed": 3,
+  "best_epoch": 22,
+  "val_pinball": 0.023265110328793526,
+  "sec": 10.6
+ },
+ {
+  "seed": 4,
+  "best_epoch": 24,
+  "val_pinball": 0.022280089557170868,
+  "sec": 10.8
+ }
+]
