@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import pandas as pd
 
-from faultkit import RESULTS as RES, SUFFIX
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
 from faultkit.tables import load
 
 LAST = 10

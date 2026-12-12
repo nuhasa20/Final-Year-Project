@@ -13,8 +13,9 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from faultkit import RESULTS as RES, SUFFIX
-from faultkit.health import stage, targets
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
+from experiments.lib.health import stage, targets
 from faultkit.tables import load
 
 FR = [0.3, 0.5, 0.7, 1.0]

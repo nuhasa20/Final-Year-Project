@@ -1,14 +1,14 @@
-name: run-lstm
+name: run-transfer
 on:
   push:
     branches: [improvements]
-    paths: [scripts/ncmapss/10_lstm.py, .github/workflows/run_lstm.yml]
+    paths: [experiments/ncmapss/13_transfer.py, experiments/lib/transfer.py, .github/workflows/run_transfer.yml]
 permissions:
   contents: write
 jobs:
-  lstm:
+  transfer:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,21 +18,15 @@ jobs:
         run: |
           pip install numpy pandas scipy scikit-learn
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - name: Train
+      - name: Run
         run: |
-          mkdir -p logs
-          for xv in 0 1; do
-            for W in 5 10 20 30; do
-              for H in 32 64; do
-                FAULTKIT_XV=$xv LSTM_W=$W LSTM_HID=$H LSTM_SEEDS=5 LSTM_WD=0.0001 LSTM_TAG=_w${W}_h${H} python scripts/ncmapss/10_lstm.py 2>&1 | tee logs/lstm_w${W}_h${H}_xv$xv.log
-              done
-            done
-          done
+          mkdir -p experiments/logs
+          python experiments/ncmapss/13_transfer.py 2>&1 | tee experiments/logs/transfer.log
       - name: Commit results
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
-          git add results/ncmapss logs
-          git commit -m "LSTM and HGB probabilistic results" || echo "nothing to commit"
+          git add experiments/results experiments/logs
+          git commit -m "Transfer from C-MAPSS results" || echo "nothing to commit"
           git pull --rebase origin ${{ github.ref_name }}
           git push origin HEAD:${{ github.ref_name }}

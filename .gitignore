@@ -1,8 +1,9 @@
-__pycache__/
-*.py[cod]
 *$py.class
-.venv/
-venv/
-.DS_Store
+*.py[cod]
+*.pyc
 *:Zone.Identifier
+.DS_Store
+.venv/
+__pycache__/
 data/ncmapss/
+venv/

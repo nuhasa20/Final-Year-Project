@@ -11,9 +11,10 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
 import config
-from faultkit import RESULTS as RES, SUFFIX
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
 from faultkit.tables import load
-from faultkit.prob import TAUS, evaluate
+from experiments.lib.prob import TAUS, evaluate
 
 C = 60
 d, feat = load()

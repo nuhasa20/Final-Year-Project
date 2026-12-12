@@ -15,9 +15,9 @@ import torch.nn as nn
 from sklearn.model_selection import GroupKFold
 
 import config
-from faultkit import RESULTS as RES
-from faultkit.prob import C, TAUS, evaluate
-from faultkit.transfer import SENS, cmapss, ncmapss, windows
+from experiments.lib.paths import RES
+from experiments.lib.prob import C, TAUS, evaluate
+from experiments.lib.transfer import SENS, cmapss, ncmapss, windows
 from rulkit.models import pinball
 
 torch.set_num_threads(int(os.environ.get('THREADS', 4)))

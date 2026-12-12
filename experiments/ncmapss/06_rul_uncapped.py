@@ -8,7 +8,8 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from faultkit import RESULTS as RES, SUFFIX
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
 from faultkit.tables import load
 
 d, feat = load()

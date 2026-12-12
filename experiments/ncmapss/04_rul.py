@@ -10,7 +10,8 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
-from faultkit import RESULTS as RES, SUFFIX
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
 from faultkit.tables import load
 
 CAP, ALPHA = 60, 0.1

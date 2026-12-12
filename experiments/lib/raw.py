@@ -5,8 +5,8 @@ from pathlib import Path
 import h5py
 import numpy as np
 
-from . import ROOT
-from .extract import OUT, REPO, TAG, names, open_ok
+from faultkit import ROOT
+from faultkit.extract import OUT, REPO, TAG, names, open_ok
 
 L = 128
 RAW = ROOT / 'data' / 'ncmapss_raw'

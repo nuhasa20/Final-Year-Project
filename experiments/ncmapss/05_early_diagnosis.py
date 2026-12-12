@@ -12,7 +12,8 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from faultkit import RESULTS as RES, SUFFIX
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
 from faultkit.tables import load
 
 LAST = 10

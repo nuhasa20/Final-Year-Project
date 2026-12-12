@@ -15,8 +15,9 @@ import torch.nn as nn
 from sklearn.model_selection import GroupKFold
 
 import config
-from faultkit import RESULTS as RES, SUFFIX
-from faultkit.prob import C, TAUS, evaluate
+from faultkit import SUFFIX
+from experiments.lib.paths import RES
+from experiments.lib.prob import C, TAUS, evaluate
 from faultkit.tables import load
 from rulkit.models import QLSTM, pinball, predict
 

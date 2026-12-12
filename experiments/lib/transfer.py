@@ -7,7 +7,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
 import config
-from . import RESULTS
+from faultkit import RESULTS
 
 SENS = ['T24', 'T30', 'T50', 'P15', 'P2', 'Ps30', 'Nf', 'Nc']
 CM = dict(T24='s2', T30='s3', T50='s4', P15='s6', P2='s5', Ps30='s11', Nf='s8', Nc='s9')
