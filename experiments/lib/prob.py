@@ -2,9 +2,9 @@ import json
 
 import numpy as np
 
-import config
-from rulkit.conformal import apply, cdf_matrix, offsets
-from rulkit.decision import expected_cost_matrix, outcome, sched_edf, sched_fcfs, sched_optimal
+from common import config
+from common.conformal import apply, cdf_matrix, offsets
+from common.decision import expected_cost_matrix, outcome, sched_edf, sched_fcfs, sched_optimal
 
 TAUS = np.array(config.TAUS)
 C = 60

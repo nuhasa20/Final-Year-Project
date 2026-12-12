@@ -7,10 +7,10 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import config
-from rulkit.baselines import fit_hist_gbm, fit_random_forest, metrics
-from rulkit.data import prepare
-from rulkit.models import predict, train_cnn
+from cmapss import config
+from cmapss.baselines import fit_hist_gbm, fit_random_forest, metrics
+from cmapss.data import prepare
+from cmapss.models import predict, train_cnn
 
 torch.set_num_threads(config.THREADS)
 rows = []

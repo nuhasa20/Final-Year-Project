@@ -1,0 +1,7 @@
+TAUS = [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 0.95]
+COST_FAIL = [25, 50, 100, 200, 400]
+COST_MAIN = 100
+SLOT_STEP = 5
+CAP_FACTORS = (1.05, 1.25, 1.7, 2.5)
+MAIN_CAP_FACTOR = 1.25
+MARGIN_GRID = list(range(0, 61, 2))

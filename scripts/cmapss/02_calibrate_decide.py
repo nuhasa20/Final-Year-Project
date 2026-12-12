@@ -6,9 +6,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import config
-from rulkit.conformal import apply, cdf_matrix, offsets
-from rulkit.decision import expected_cost_matrix, outcome, sched_edf, sched_fcfs, sched_optimal
+from cmapss import config
+from common.conformal import apply, cdf_matrix, offsets
+from common.decision import expected_cost_matrix, outcome, sched_edf, sched_fcfs, sched_optimal
 
 
 def nasa(x):

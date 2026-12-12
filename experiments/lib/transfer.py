@@ -6,8 +6,8 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 
-import config
-from faultkit import RESULTS
+from cmapss import config
+from ncmapss.config import RESULTS
 
 SENS = ['T24', 'T30', 'T50', 'P15', 'P2', 'Ps30', 'Nf', 'Nc']
 CM = dict(T24='s2', T30='s3', T50='s4', P15='s6', P2='s5', Ps30='s11', Nf='s8', Nc='s9')
@@ -31,7 +31,7 @@ def harmonise(df, sens_cols, cond_cols):
     return (D / s).to_numpy(np.float32)
 
 
-def cmapss():
+def load_cmapss():
     parts = []
     for fd in config.SUBSETS:
         cols = ['unit', 'cycle', 'op1', 'op2', 'op3'] + [f's{i}' for i in range(1, 22)]
@@ -49,7 +49,7 @@ def cmapss():
     return d
 
 
-def ncmapss():
+def load_ncmapss():
     parts = []
     for f in sorted(glob.glob(str(RESULTS / 'cycles_DS*.csv.gz'))):
         d = pd.read_csv(f, usecols=['file', 'split', 'unit', 'cycle', 'rul'] + [f's_{s}_m' for s in SENS] + [f'w_{c}_m' for c in COND])

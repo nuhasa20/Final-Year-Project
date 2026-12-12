@@ -9,11 +9,11 @@ warnings.filterwarnings('ignore')
 
 import numpy as np
 
-import config
-from faultkit import RESULTS as RES, SUFFIX
-from faultkit.system import CAP, FaultRulSystem, baselines, multipliers, plan
-from faultkit.tables import load
-from rulkit.decision import outcome
+from common import config
+from ncmapss.config import RESULTS as RES, SUFFIX
+from ncmapss.system import CAP, FaultRulSystem, baselines, multipliers, plan
+from ncmapss.tables import load
+from common.decision import outcome
 
 REPS = 30
 RMAX = 70

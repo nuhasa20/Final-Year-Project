@@ -9,9 +9,9 @@ warnings.filterwarnings('ignore')
 
 import numpy as np
 
-from faultkit import RESULTS as RES, SUFFIX
-from faultkit.system import CAP, FaultRulSystem
-from faultkit.tables import load
+from ncmapss.config import RESULTS as RES, SUFFIX
+from ncmapss.system import CAP, FaultRulSystem
+from ncmapss.tables import load
 
 FR = [0.3, 0.5, 0.7, 1.0]
 d, feat = load()

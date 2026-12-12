@@ -40,7 +40,7 @@ jobs:
           URL = "https://drive.usercontent.google.com/download?id=1X9pHm2E3U0bZZbXIhJubVGSL3rtzqFkn&export=download&confirm=t"
           TAG = "ncmapss-ds01-ds08"
           REPO = os.environ["REPO"]
-          CHUNK = 32 * 1024 * 1024  # 32 MiB
+          CHUNK = 32 * 1024 * 1024
 
           def fetch_range(start, end, retries=6):
               for attempt in range(retries):
@@ -57,7 +57,6 @@ jobs:
                       print(f"Retry {attempt+1} for {start}-{end}: {e}", flush=True)
                       time.sleep(2 ** attempt)
 
-          # Discover total size and central directory
           req0 = urllib.request.Request(URL, headers={"Range": "bytes=0-0"})
           with urllib.request.urlopen(req0, timeout=30) as r0:
               cr = r0.headers["Content-Range"]

@@ -8,9 +8,9 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import config
-from rulkit.data import prepare
-from rulkit.models import predict, train_point
+from cmapss import config
+from cmapss.data import prepare
+from cmapss.models import predict, train_point
 
 torch.set_num_threads(config.THREADS)
 fd = config.MONO_SUBSET

@@ -1,8 +1,8 @@
 name: extract-ncmapss
 on:
+  workflow_dispatch:
   push:
-    branches: [improvements]
-    paths: [faultkit/extract.py, scripts/ncmapss/01_extract.py]
+    paths: [ncmapss/extract.py, scripts/ncmapss/01_extract.py]
 permissions:
   contents: write
 jobs:
@@ -14,18 +14,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install
-        run: pip install numpy h5py pandas
-      - name: Download archive and describe every file
-        run: |
-          df -h . | tail -1
-          python scripts/ncmapss/01_extract.py
+      - run: pip install numpy h5py pandas
+      - run: python scripts/ncmapss/01_extract.py
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Commit results
+      - name: Commit tables
         run: |
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
           git add results/ncmapss
-          git commit -m "N-CMAPSS inspect results" || echo "nothing to commit"
-          git push origin HEAD:${{ github.ref_name }}
+          git commit -m "Update N-CMAPSS cycle tables" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && break; sleep 5; done
