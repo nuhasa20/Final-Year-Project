@@ -1,0 +1,22 @@
+channels 32 dev (3935, 32, 128) test (2548, 32, 128)
+fold 0 23 s
+fold 1 45 s
+fold 2 69 s
+fold 3 90 s
+fold 4 111 s
+rmse_capped 6.867
+cov90_raw 0.947
+cov90_cal 0.935
+width90_raw 22.308
+width90_cal 20.483
+lower5_cal 0.95
+Cf 25 {'median': 16.5, 'median_minus_margin': 10.3, 'fixed_schedule': 20.3, 'conformal_lower': 10.4}
+Cf 50 {'median': 31.1, 'median_minus_margin': 12.7, 'fixed_schedule': 29.0, 'conformal_lower': 12.4}
+Cf 100 {'median': 60.2, 'median_minus_margin': 14.1, 'fixed_schedule': 29.9, 'conformal_lower': 14.4}
+Cf 200 {'median': 118.4, 'median_minus_margin': 16.8, 'fixed_schedule': 29.9, 'conformal_lower': 16.9}
+Cf 400 {'median': 234.8, 'median_minus_margin': 18.7, 'fixed_schedule': 29.9, 'conformal_lower': 21.8}
+cap 1.05 {'fcfs': (54.2, 0.395), 'edf': (20.7, 0.121), 'optimal': (18.5, 0.092)}
+cap 1.25 {'fcfs': (54.2, 0.395), 'edf': (20.7, 0.121), 'optimal': (18.5, 0.092)}
+cap 1.7 {'fcfs': (45.2, 0.264), 'edf': (16.2, 0.024), 'optimal': (14.6, 0.032)}
+cap 2.5 {'fcfs': (39.3, 0.178), 'edf': (15.8, 0.018), 'optimal': (14.5, 0.029)}
+all-rows rmse 7.11425045171323 dev pinball 0.026073439046740532
