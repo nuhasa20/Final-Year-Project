@@ -57,7 +57,7 @@ def evaluate(dev, te, oof, qte_all, path):
         for Cf in config.COST_FAIL:
             tune = lambda grid, fn: grid[int(np.argmin([outcome(fn(gg), y_cal, Cf)[2].mean() for gg in grid]))]
             mg = tune(config.MARGIN_GRID, lambda gg: np.maximum(q_cal[:, i50] - gg, 0))
-            fx = tune(config.FIXED_GRID, lambda gg: np.full(len(y_cal), float(min(gg, C))))
+            fx = tune(list(range(0, C + 1, 2)), lambda gg: np.full(len(y_cal), float(min(gg, C))))
             al = tune(ALPHAS, lambda gg: Lcc[gg])
             pols = {'median': med, 'median_minus_margin': np.maximum(med - mg, 0), 'fixed_schedule': np.full(N, float(min(fx, C))), 'conformal_lower': Lc[al]}
             for name, k in pols.items():
