@@ -1,0 +1,508 @@
+{
+ "uniform|1.25|fcfs|cost": {
+  "mean": 54.15384615384616,
+  "sd": 5.6620586903311745
+ },
+ "uniform|1.25|fcfs|fail": {
+  "mean": 0.39487179487179497,
+  "sd": 0.07390073955971721
+ },
+ "uniform|1.25|edf|cost": {
+  "mean": 21.828205128205127,
+  "sd": 10.58902990082808
+ },
+ "uniform|1.25|edf|fail": {
+  "mean": 0.13333333333333333,
+  "sd": 0.1287850133458965
+ },
+ "uniform|1.25|optimal_ignore_diagnosis|cost": {
+  "mean": 17.058974358974357,
+  "sd": 5.778852944518672
+ },
+ "uniform|1.25|optimal_ignore_diagnosis|fail": {
+  "mean": 0.08376068376068374,
+  "sd": 0.07128430585296767
+ },
+ "uniform|1.25|optimal_with_diagnosis|cost": {
+  "mean": 17.058974358974357,
+  "sd": 5.778852944518672
+ },
+ "uniform|1.25|optimal_with_diagnosis|fail": {
+  "mean": 0.08376068376068374,
+  "sd": 0.07128430585296767
+ },
+ "uniform|1.25|optimal_oracle_diagnosis|cost": {
+  "mean": 17.058974358974357,
+  "sd": 5.778852944518672
+ },
+ "uniform|1.25|optimal_oracle_diagnosis|fail": {
+  "mean": 0.08376068376068374,
+  "sd": 0.07128430585296767
+ },
+ "uniform|1.7|fcfs|cost": {
+  "mean": 45.24444444444445,
+  "sd": 4.282807309958425
+ },
+ "uniform|1.7|fcfs|fail": {
+  "mean": 0.2641025641025641,
+  "sd": 0.06320742528028828
+ },
+ "uniform|1.7|edf|cost": {
+  "mean": 17.160683760683764,
+  "sd": 2.65554826569275
+ },
+ "uniform|1.7|edf|fail": {
+  "mean": 0.017094017094017092,
+  "sd": 0.02675636896153594
+ },
+ "uniform|1.7|optimal_ignore_diagnosis|cost": {
+  "mean": 13.07264957264957,
+  "sd": 2.2199273160024178
+ },
+ "uniform|1.7|optimal_ignore_diagnosis|fail": {
+  "mean": 0.025641025641025644,
+  "sd": 0.027296956278070612
+ },
+ "uniform|1.7|optimal_with_diagnosis|cost": {
+  "mean": 13.07264957264957,
+  "sd": 2.2199273160024178
+ },
+ "uniform|1.7|optimal_with_diagnosis|fail": {
+  "mean": 0.025641025641025644,
+  "sd": 0.027296956278070612
+ },
+ "uniform|1.7|optimal_oracle_diagnosis|cost": {
+  "mean": 13.07264957264957,
+  "sd": 2.2199273160024178
+ },
+ "uniform|1.7|optimal_oracle_diagnosis|fail": {
+  "mean": 0.025641025641025644,
+  "sd": 0.027296956278070612
+ },
+ "uniform|2.5|fcfs|cost": {
+  "mean": 39.31196581196581,
+  "sd": 4.690906723431965
+ },
+ "uniform|2.5|fcfs|fail": {
+  "mean": 0.17777777777777778,
+  "sd": 0.05955983381259605
+ },
+ "uniform|2.5|edf|cost": {
+  "mean": 15.849572649572648,
+  "sd": 2.1312997100908464
+ },
+ "uniform|2.5|edf|fail": {
+  "mean": 0.009401709401709401,
+  "sd": 0.012356266918633299
+ },
+ "uniform|2.5|optimal_ignore_diagnosis|cost": {
+  "mean": 12.735897435897437,
+  "sd": 2.048514693125463
+ },
+ "uniform|2.5|optimal_ignore_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.02135042050734495
+ },
+ "uniform|2.5|optimal_with_diagnosis|cost": {
+  "mean": 12.735897435897437,
+  "sd": 2.048514693125463
+ },
+ "uniform|2.5|optimal_with_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.02135042050734495
+ },
+ "uniform|2.5|optimal_oracle_diagnosis|cost": {
+  "mean": 12.735897435897437,
+  "sd": 2.048514693125463
+ },
+ "uniform|2.5|optimal_oracle_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.02135042050734495
+ },
+ "moderate|1.25|fcfs|cost": {
+  "mean": 108.8974358974359,
+  "sd": 13.549932009504545
+ },
+ "moderate|1.25|fcfs|fail": {
+  "mean": 0.39487179487179497,
+  "sd": 0.07390073955971721
+ },
+ "moderate|1.25|fcfs|fail_high_cost": {
+  "mean": 0.42222222222222217,
+  "sd": 0.07626392697027408
+ },
+ "moderate|1.25|edf|cost": {
+  "mean": 38.15299145299146,
+  "sd": 26.692331078204596
+ },
+ "moderate|1.25|edf|fail": {
+  "mean": 0.13333333333333333,
+  "sd": 0.1287850133458965
+ },
+ "moderate|1.25|edf|fail_high_cost": {
+  "mean": 0.12962962962962962,
+  "sd": 0.1394843203686892
+ },
+ "moderate|1.25|optimal_ignore_diagnosis|cost": {
+  "mean": 27.785470085470088,
+  "sd": 12.822997166700343
+ },
+ "moderate|1.25|optimal_ignore_diagnosis|fail": {
+  "mean": 0.08376068376068374,
+  "sd": 0.07128430585296767
+ },
+ "moderate|1.25|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.09506172839506175,
+  "sd": 0.07262995595102581
+ },
+ "moderate|1.25|optimal_with_diagnosis|cost": {
+  "mean": 23.88034188034188,
+  "sd": 11.45614384476512
+ },
+ "moderate|1.25|optimal_with_diagnosis|fail": {
+  "mean": 0.08290598290598289,
+  "sd": 0.07120740521655065
+ },
+ "moderate|1.25|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.05308641975308641,
+  "sd": 0.06174073950641969
+ },
+ "moderate|1.25|optimal_oracle_diagnosis|cost": {
+  "mean": 23.97863247863248,
+  "sd": 10.697070171271438
+ },
+ "moderate|1.25|optimal_oracle_diagnosis|fail": {
+  "mean": 0.08717948717948718,
+  "sd": 0.07056330748906083
+ },
+ "moderate|1.25|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.04814814814814815,
+  "sd": 0.05588380393953715
+ },
+ "moderate|1.7|fcfs|cost": {
+  "mean": 82.63760683760685,
+  "sd": 12.472468445973414
+ },
+ "moderate|1.7|fcfs|fail": {
+  "mean": 0.2641025641025641,
+  "sd": 0.06320742528028828
+ },
+ "moderate|1.7|fcfs|fail_high_cost": {
+  "mean": 0.2888888888888889,
+  "sd": 0.06721312389538862
+ },
+ "moderate|1.7|edf|cost": {
+  "mean": 19.72478632478632,
+  "sd": 6.013863497584544
+ },
+ "moderate|1.7|edf|fail": {
+  "mean": 0.017094017094017092,
+  "sd": 0.02675636896153594
+ },
+ "moderate|1.7|edf|fail_high_cost": {
+  "mean": 0.01851851851851852,
+  "sd": 0.03135413604740813
+ },
+ "moderate|1.7|optimal_ignore_diagnosis|cost": {
+  "mean": 16.576923076923077,
+  "sd": 5.765528726752978
+ },
+ "moderate|1.7|optimal_ignore_diagnosis|fail": {
+  "mean": 0.025641025641025644,
+  "sd": 0.027296956278070612
+ },
+ "moderate|1.7|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.028395061728395055,
+  "sd": 0.03125676271894361
+ },
+ "moderate|1.7|optimal_with_diagnosis|cost": {
+  "mean": 15.66837606837607,
+  "sd": 5.315292190344885
+ },
+ "moderate|1.7|optimal_with_diagnosis|fail": {
+  "mean": 0.018803418803418803,
+  "sd": 0.028807349651884983
+ },
+ "moderate|1.7|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.01728395061728395,
+  "sd": 0.02826055096854221
+ },
+ "moderate|1.7|optimal_oracle_diagnosis|cost": {
+  "mean": 15.746153846153847,
+  "sd": 5.231528979515534
+ },
+ "moderate|1.7|optimal_oracle_diagnosis|fail": {
+  "mean": 0.019658119658119658,
+  "sd": 0.028616528278261888
+ },
+ "moderate|1.7|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.01728395061728395,
+  "sd": 0.02826055096854221
+ },
+ "moderate|2.5|fcfs|cost": {
+  "mean": 64.69658119658119,
+  "sd": 12.79944436960636
+ },
+ "moderate|2.5|fcfs|fail": {
+  "mean": 0.17777777777777778,
+  "sd": 0.05955983381259605
+ },
+ "moderate|2.5|fcfs|fail_high_cost": {
+  "mean": 0.19999999999999993,
+  "sd": 0.06935591064290438
+ },
+ "moderate|2.5|edf|cost": {
+  "mean": 17.388034188034187,
+  "sd": 3.813512391793678
+ },
+ "moderate|2.5|edf|fail": {
+  "mean": 0.009401709401709401,
+  "sd": 0.012356266918633299
+ },
+ "moderate|2.5|edf|fail_high_cost": {
+  "mean": 0.01111111111111111,
+  "sd": 0.01697250257391052
+ },
+ "moderate|2.5|optimal_ignore_diagnosis|cost": {
+  "mean": 15.727350427350428,
+  "sd": 5.268693105154876
+ },
+ "moderate|2.5|optimal_ignore_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.02135042050734495
+ },
+ "moderate|2.5|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.024691358024691357,
+  "sd": 0.029215208805430205
+ },
+ "moderate|2.5|optimal_with_diagnosis|cost": {
+  "mean": 14.535042735042735,
+  "sd": 3.316589989389384
+ },
+ "moderate|2.5|optimal_with_diagnosis|fail": {
+  "mean": 0.011111111111111112,
+  "sd": 0.014327397106188215
+ },
+ "moderate|2.5|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.01111111111111111,
+  "sd": 0.01697250257391052
+ },
+ "moderate|2.5|optimal_oracle_diagnosis|cost": {
+  "mean": 14.56068376068376,
+  "sd": 3.286246873138624
+ },
+ "moderate|2.5|optimal_oracle_diagnosis|fail": {
+  "mean": 0.011111111111111112,
+  "sd": 0.014327397106188215
+ },
+ "moderate|2.5|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.01111111111111111,
+  "sd": 0.01697250257391052
+ },
+ "strong|1.25|fcfs|cost": {
+  "mean": 236.1196581196581,
+  "sd": 31.903355960736402
+ },
+ "strong|1.25|fcfs|fail": {
+  "mean": 0.39487179487179497,
+  "sd": 0.07390073955971721
+ },
+ "strong|1.25|fcfs|fail_high_cost": {
+  "mean": 0.41238095238095246,
+  "sd": 0.07438942699115621
+ },
+ "strong|1.25|edf|cost": {
+  "mean": 75.41794871794873,
+  "sd": 63.621435495981714
+ },
+ "strong|1.25|edf|fail": {
+  "mean": 0.13333333333333333,
+  "sd": 0.1287850133458965
+ },
+ "strong|1.25|edf|fail_high_cost": {
+  "mean": 0.13047619047619047,
+  "sd": 0.1327230933226535
+ },
+ "strong|1.25|optimal_ignore_diagnosis|cost": {
+  "mean": 52.78547008547009,
+  "sd": 29.032166434001436
+ },
+ "strong|1.25|optimal_ignore_diagnosis|fail": {
+  "mean": 0.08376068376068374,
+  "sd": 0.07128430585296767
+ },
+ "strong|1.25|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.07999999999999999,
+  "sd": 0.06696531745236932
+ },
+ "strong|1.25|optimal_with_diagnosis|cost": {
+  "mean": 33.963247863247865,
+  "sd": 22.591913400582584
+ },
+ "strong|1.25|optimal_with_diagnosis|fail": {
+  "mean": 0.0923076923076923,
+  "sd": 0.0686745621422245
+ },
+ "strong|1.25|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.06190476190476189,
+  "sd": 0.06434741307279568
+ },
+ "strong|1.25|optimal_oracle_diagnosis|cost": {
+  "mean": 32.34700854700855,
+  "sd": 21.118866425614076
+ },
+ "strong|1.25|optimal_oracle_diagnosis|fail": {
+  "mean": 0.094017094017094,
+  "sd": 0.06794737406615997
+ },
+ "strong|1.25|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.05142857142857142,
+  "sd": 0.06189743546389303
+ },
+ "strong|1.7|fcfs|cost": {
+  "mean": 169.6034188034188,
+  "sd": 32.2975039784897
+ },
+ "strong|1.7|fcfs|fail": {
+  "mean": 0.2641025641025641,
+  "sd": 0.06320742528028828
+ },
+ "strong|1.7|fcfs|fail_high_cost": {
+  "mean": 0.28095238095238095,
+  "sd": 0.07001781438366783
+ },
+ "strong|1.7|edf|cost": {
+  "mean": 25.96410256410256,
+  "sd": 16.01155154997402
+ },
+ "strong|1.7|edf|fail": {
+  "mean": 0.017094017094017092,
+  "sd": 0.02675636896153594
+ },
+ "strong|1.7|edf|fail_high_cost": {
+  "mean": 0.01619047619047619,
+  "sd": 0.028268232532677767
+ },
+ "strong|1.7|optimal_ignore_diagnosis|cost": {
+  "mean": 24.95299145299145,
+  "sd": 14.628400387219918
+ },
+ "strong|1.7|optimal_ignore_diagnosis|fail": {
+  "mean": 0.025641025641025644,
+  "sd": 0.027296956278070612
+ },
+ "strong|1.7|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.023809523809523805,
+  "sd": 0.027684651149997394
+ },
+ "strong|1.7|optimal_with_diagnosis|cost": {
+  "mean": 20.46324786324786,
+  "sd": 12.522038312302705
+ },
+ "strong|1.7|optimal_with_diagnosis|fail": {
+  "mean": 0.018803418803418803,
+  "sd": 0.033058255736433693
+ },
+ "strong|1.7|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.013333333333333334,
+  "sd": 0.02733847637029966
+ },
+ "strong|1.7|optimal_oracle_diagnosis|cost": {
+  "mean": 19.894871794871793,
+  "sd": 12.314950406171558
+ },
+ "strong|1.7|optimal_oracle_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.03401666451646564
+ },
+ "strong|1.7|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.012380952380952381,
+  "sd": 0.027288664346465534
+ },
+ "strong|2.5|fcfs|cost": {
+  "mean": 123.75641025641025,
+  "sd": 33.43829742710566
+ },
+ "strong|2.5|fcfs|fail": {
+  "mean": 0.17777777777777778,
+  "sd": 0.05955983381259605
+ },
+ "strong|2.5|fcfs|fail_high_cost": {
+  "mean": 0.19047619047619044,
+  "sd": 0.06653047312980184
+ },
+ "strong|2.5|edf|cost": {
+  "mean": 21.234188034188037,
+  "sd": 9.37376359490066
+ },
+ "strong|2.5|edf|fail": {
+  "mean": 0.009401709401709401,
+  "sd": 0.012356266918633299
+ },
+ "strong|2.5|edf|fail_high_cost": {
+  "mean": 0.00857142857142857,
+  "sd": 0.013093073414159542
+ },
+ "strong|2.5|optimal_ignore_diagnosis|cost": {
+  "mean": 22.992307692307694,
+  "sd": 13.715657848494272
+ },
+ "strong|2.5|optimal_ignore_diagnosis|fail": {
+  "mean": 0.020512820512820513,
+  "sd": 0.02135042050734495
+ },
+ "strong|2.5|optimal_ignore_diagnosis|fail_high_cost": {
+  "mean": 0.019047619047619046,
+  "sd": 0.022537446792760443
+ },
+ "strong|2.5|optimal_with_diagnosis|cost": {
+  "mean": 17.26153846153846,
+  "sd": 7.3647388006944645
+ },
+ "strong|2.5|optimal_with_diagnosis|fail": {
+  "mean": 0.007692307692307692,
+  "sd": 0.011750194089630359
+ },
+ "strong|2.5|optimal_with_diagnosis|fail_high_cost": {
+  "mean": 0.005714285714285714,
+  "sd": 0.011428571428571429
+ },
+ "strong|2.5|optimal_oracle_diagnosis|cost": {
+  "mean": 15.75042735042735,
+  "sd": 5.522892541634735
+ },
+ "strong|2.5|optimal_oracle_diagnosis|fail": {
+  "mean": 0.006837606837606837,
+  "sd": 0.011338888172155212
+ },
+ "strong|2.5|optimal_oracle_diagnosis|fail_high_cost": {
+  "mean": 0.0038095238095238095,
+  "sd": 0.009712418121129116
+ },
+ "setup": {
+  "units": 39,
+  "snapshots": 30,
+  "cf_base": 100,
+  "multipliers": {
+   "uniform": {
+    "fan": 1,
+    "compressor": 1,
+    "turbine": 1,
+    "all_modules": 1
+   },
+   "moderate": {
+    "fan": 1,
+    "compressor": 1.5,
+    "turbine": 2,
+    "all_modules": 3
+   },
+   "strong": {
+    "fan": 1,
+    "compressor": 2,
+    "turbine": 4,
+    "all_modules": 8
+   }
+  },
+  "note": "failure cost multipliers by fault group are assumptions, not data"
+ }
+}
