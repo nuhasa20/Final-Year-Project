@@ -1,0 +1,38 @@
+name: run-raw-cnn
+on:
+  push:
+    branches: [improvements]
+    paths: [scripts/ncmapss/12_raw_cnn.py, scripts/ncmapss/11_raw_extract.py, faultkit/raw.py, .github/workflows/run_raw_cnn.yml]
+permissions:
+  contents: write
+jobs:
+  raw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          pip install numpy pandas scipy scikit-learn h5py
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Extract raw flights
+        run: python scripts/ncmapss/11_raw_extract.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Train
+        run: |
+          mkdir -p logs
+          for xv in 0 1; do
+            RAW_XV=$xv python scripts/ncmapss/12_raw_cnn.py 2>&1 | tee logs/cnn_raw_xv$xv.log
+          done
+      - name: Commit results
+        run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add results/ncmapss logs
+          git commit -m "Raw-flight CNN results" || echo "nothing to commit"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
