@@ -31,7 +31,7 @@ d['y'] = d.rul.clip(upper=C)
 d['t'] = d.cycle / 100.0
 raw, ch = load_all()
 keep = [i for i, c in enumerate(ch) if c.startswith('w_') or c.startswith('s_') or (USE_V and c.startswith('v_'))]
-index = {(f, int(u), int(c)): i for i, (f, u, c) in enumerate(zip(raw['file'], raw['unit'], raw['cycle']))}
+index = {(f, int(u), int(c)): i for i, (f, u, c) in enumerate(zip(raw['fname'], raw['unit'], raw['cycle']))}
 rows = np.array([index[(f, int(u), int(c))] for f, u, c in zip(d.file, d.unit, d.cycle)])
 X = raw['X'][rows][:, :, keep]
 dm = (d.split == 'dev').to_numpy()

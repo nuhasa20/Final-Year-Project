@@ -33,7 +33,7 @@ def flights(path, split, tag):
     st = np.concatenate([[0], cut])
     en = np.concatenate([cut, [len(key)]])
     X = np.stack([resample(Z, a, b) for a, b in zip(st, en)]).astype(np.float32)
-    return dict(X=X, unit=A[st, 0].astype(int), cycle=A[st, 1].astype(int), file=np.array([tag] * len(st)),
+    return dict(X=X, unit=A[st, 0].astype(int), cycle=A[st, 1].astype(int), fname=np.array([tag] * len(st)),
                 split=np.array([split] * len(st)), ch=np.array(ch))
 
 
@@ -71,4 +71,4 @@ def run():
 
 def load_all():
     parts = [np.load(p) for p in sorted(RAW.glob('*.npz'))]
-    return {k: np.concatenate([p[k] for p in parts]) for k in ('X', 'unit', 'cycle', 'file', 'split')}, list(parts[0]['ch'])
+    return {k: np.concatenate([p[k] for p in parts]) for k in ('X', 'unit', 'cycle', 'fname', 'split')}, list(parts[0]['ch'])
