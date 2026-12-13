@@ -4,17 +4,16 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = HERE / 'scripts'
 VARIANTS = ({'FAULTKIT_XV': '0'}, {'FAULTKIT_XV': '1'})
 
-LIGHT = ['02_fault_patterns.py', '03_fault_groups.py', '04_rul.py', '05_early_diagnosis.py', '06_rul_uncapped.py', '07_fingerprint.py',
-         '09_probabilistic.py', '14_hgb_diagnosis.py', '15_gated_diagnosis.py']
-EXTRA = ['08_improvements.py']
+LIGHT = ['01_fault_patterns/run.py', '02_fault_groups/run.py', '03_rul/run.py', '04_early_diagnosis/run.py', '05_rul_uncapped/run.py',
+         '06_fingerprint/run.py', '08_probabilistic/run.py', '12_hgb_diagnosis/run.py', '13_gated_diagnosis/run.py']
+EXTRA = ['07_improvements/run.py']
 LSTM_GRID = [dict(LSTM_W=str(w), LSTM_HID=str(h), LSTM_SEEDS='5', LSTM_WD='0.0001', LSTM_TAG=f'_w{w}_h{h}') for w in (5, 10, 20, 30) for h in (32, 64)]
 
 
 def run(script, env):
-    subprocess.run([sys.executable, str(SCRIPTS / script)], check=True, env={**os.environ, **env})
+    subprocess.run([sys.executable, str(HERE / script)], check=True, env={**os.environ, **env})
 
 
 def light():
@@ -28,11 +27,11 @@ def light():
 def heavy():
     for v in VARIANTS:
         for g in LSTM_GRID:
-            run('10_lstm.py', {**v, **g})
-    run('11_raw_extract.py', {})
+            run('09_lstm/run.py', {**v, **g})
+    run('10_raw_cnn/extract.py', {})
     for v in VARIANTS:
-        run('12_raw_cnn.py', {'RAW_XV': v['FAULTKIT_XV']})
-    run('13_transfer.py', {})
+        run('10_raw_cnn/train.py', {'RAW_XV': v['FAULTKIT_XV']})
+    run('11_transfer/run.py', {})
 
 
 if __name__ == '__main__':

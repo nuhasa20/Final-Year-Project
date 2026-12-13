@@ -14,7 +14,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from ncmapss.config import SUFFIX
-from experiments.lib.paths import RES
+RES = Path(__file__).resolve().parent / 'results'
+RES.mkdir(exist_ok=True)
 from experiments.lib.health import stage, targets
 from ncmapss.tables import load
 

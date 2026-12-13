@@ -11,7 +11,8 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
 from ncmapss.config import SUFFIX
-from experiments.lib.paths import RES
+RES = Path(__file__).resolve().parent / 'results'
+RES.mkdir(exist_ok=True)
 from ncmapss.tables import load
 from experiments.lib.prob import TAUS, evaluate
 

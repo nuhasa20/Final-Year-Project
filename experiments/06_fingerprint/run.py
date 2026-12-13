@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 from ncmapss.config import SUFFIX
-from experiments.lib.paths import RES
+RES = Path(__file__).resolve().parent / 'results'
+RES.mkdir(exist_ok=True)
 from ncmapss.tables import load
 
 LAST = 10

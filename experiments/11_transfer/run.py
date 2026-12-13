@@ -14,7 +14,8 @@ import torch
 import torch.nn as nn
 from sklearn.model_selection import GroupKFold
 
-from experiments.lib.paths import RES
+RES = Path(__file__).resolve().parent / 'results'
+RES.mkdir(exist_ok=True)
 from experiments.lib.prob import C, TAUS, evaluate
 from experiments.lib.transfer import SENS, load_cmapss, load_ncmapss, windows
 from cmapss.models import pinball

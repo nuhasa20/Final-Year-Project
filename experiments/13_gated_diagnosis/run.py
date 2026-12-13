@@ -16,7 +16,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from ncmapss.config import SUFFIX
-from experiments.lib.paths import RES
+RES = Path(__file__).resolve().parent / 'results'
+RES.mkdir(exist_ok=True)
 from ncmapss.tables import load
 
 FR = [0.3, 0.5, 0.7, 1.0]
