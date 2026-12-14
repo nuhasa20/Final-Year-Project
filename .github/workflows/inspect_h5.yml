@@ -1,0 +1,20 @@
+name: inspect-h5
+on:
+  workflow_dispatch:
+  push:
+    branches: [inspect-ds08d]
+    paths: [tools/inspect_h5.py, .github/workflows/inspect_h5.yml]
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install h5py numpy
+      - run: |
+          for n in DS08d DS08a; do
+            gh release download ncmapss-ds01-ds08 --repo ${{ github.repository }} -p "*${n}*.zip" -D /tmp/dl --clobber
+          done
+          ls -l /tmp/dl
+          for z in /tmp/dl/*.zip; do echo "=== $z"; python tools/inspect_h5.py $z; rm -rf /tmp/h5x; done
+        env:
+          GH_TOKEN: ${{ github.token }}
