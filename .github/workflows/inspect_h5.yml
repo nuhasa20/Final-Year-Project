@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install h5py numpy
       - run: |
-          for n in DS08d DS08a; do
+          for n in DS08d; do
             gh release download ncmapss-ds01-ds08 --repo ${{ github.repository }} -p "*${n}*.zip" -D /tmp/dl --clobber
           done
           ls -l /tmp/dl
