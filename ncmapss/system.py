@@ -92,10 +92,12 @@ def tune_alpha(system, Cf):
     return arg
 
 
-def plan(system, preds, cf_base, cap_factor, use_diagnosis=True, mult=MULT, oracle_groups=None):
+def plan(system, preds, cf_base, cap_factor, use_diagnosis=True, mult=MULT, oracle_groups=None, point_idx=None):
     N = len(preds)
     slots = np.arange(0, CAP + 1, STEP)
     Q = np.stack([p['quantiles'] for p in preds])
+    if point_idx is not None:
+        Q = np.repeat(Q[:, point_idx][:, None], Q.shape[1], 1)
     F = cdf_matrix(Q, TAUS, CAP)
     if oracle_groups is not None:
         m = multipliers(oracle_groups, mult)
